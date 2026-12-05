@@ -55,11 +55,11 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const greeting=overlay.querySelector('.arrival-greeting');overlay.prepend(greeting);
 const order=[1,0,4,3,2],dots=[],halos=[],names=[],edges=[],spokes=[],rings=[];
 const copy = [
-  "I follow user needs across roles, products, and systems to find gaps a single team can miss.",
+  "I trace needs across user groups, products, and systems to spot gaps that are easy to miss from a single product team’s perspective.",
   "Complex domains make me curious. I like tinkering until I understand the mechanisms and constraints behind what users experience.",
   "My HCI and Data Science training helps me adapt methods to the question, sometimes finding new signals in existing data.",
-  "I connect studies, existing insights, and product metrics to decide where research matters most.",
-  "I start with the decisions my partners own and the constraints they face. Research clarifies which paths are workable."
+  "I connect findings from new and past studies with product metrics to assess whether the product is on track and where research matters most.",
+  "I start with the decisions my stakeholders own and the constraints they face. I use research to clarify which paths are worth pursuing."
 ];
 for(let l=1;l<4;l++){const r=el('polygon',{points:labels.map((_,i)=>pt(i,l*35).join(',')).join(' '),class:'intro-ring',fill:'none',stroke:'#c1cbb8'});map.append(r);rings.push(r)}
 order.forEach((i,k)=>{const a=pt(i,140),b=pt(order[(k+1)%5],140);const edge=el('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:'#c1cbb8','stroke-width':1,pathLength:1,class:'intro-edge'});map.append(edge);edges.push(edge)});

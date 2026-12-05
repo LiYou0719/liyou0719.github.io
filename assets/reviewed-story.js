@@ -43,11 +43,7 @@ thumbnail.setAttribute('aria-hidden', 'true');
 thumbnail.setAttribute('viewBox', '100 50 220 220');
 thumbnail.querySelectorAll('text').forEach(label => label.remove());
 const profileLabel = document.createElement('span');
-function labelProfile() {
-  profileLabel.textContent = compact.matches ? 'View radar' : 'What this case demonstrates';
-}
-labelProfile();
-compact.addEventListener('change', labelProfile);
+profileLabel.textContent = 'View radar';
 profile.append(thumbnail, profileLabel);
 profile.setAttribute('aria-haspopup', 'dialog');
 profile.onclick = () => dialog.showModal();
