@@ -42,6 +42,29 @@ function select(i){
  hasSelection=true;
 }
 function stopRotation(){paused=true}
+const work = document.getElementById('work');
+let swipeStart, suppressClick = false;
+work.addEventListener('touchstart', e => {
+ suppressClick = false;
+ swipeStart = e.touches.length === 1 && !e.target.closest('button,dialog') ? e.touches[0] : null;
+ if(swipeStart) lastSelection = Date.now();
+}, {passive:true});
+work.addEventListener('touchcancel', () => swipeStart = null);
+work.addEventListener('touchend', e => {
+ const start = swipeStart;
+ swipeStart = null;
+ if(!start || e.touches.length) return;
+ const end = e.changedTouches[0], dx = end.clientX-start.clientX;
+ if(Math.abs(dx)<42 || Math.abs(dx)<1.5*Math.abs(end.clientY-start.clientY)) return;
+ if(e.cancelable) e.preventDefault();
+ suppressClick = true;
+ stopRotation();
+ select((active+(dx<0 ? 1 : -1)+cases.length)%cases.length);
+}, {passive:false});
+work.addEventListener('pointerdown', () => suppressClick = false);
+work.addEventListener('click', e => {
+ if(suppressClick && e.detail){ e.preventDefault(); e.stopPropagation(); suppressClick=false; }
+}, true);
 const hoverTargets=[caseLink,document.getElementById('choices'),root];
 hoverTargets.forEach(node=>{node.addEventListener('pointerenter',()=>{hovering=true});node.addEventListener('pointerleave',()=>{hovering=false});node.addEventListener('focusin',stopRotation);node.addEventListener('touchstart',stopRotation,{passive:true})});
 setInterval(()=>{document.getElementById('choices').classList.toggle('is-rotating',!paused&&!hovering&&!introRunning&&!document.hidden);if(!paused&&!hovering&&!introRunning&&!document.hidden&&Date.now()-lastSelection>=10000)select((active+1)%cases.length)},500);select(0);
@@ -74,6 +97,7 @@ function animate(node,frames,options){const a=node.animate(frames,{...options,du
 function draw(node,duration=650){animate(node,[{strokeDashoffset:1},{strokeDashoffset:0}],{duration,easing:'linear'})}
 function positionIntro(){
  const r=root.getBoundingClientRect(),f=document.getElementById('featured').getBoundingClientRect();
+ overlay.style.setProperty("--chart-height",r.height+"px");
  Object.assign(map.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
  const text=document.querySelector('.intro-copy');Object.assign(greeting.style,{left:f.left+'px',top:(f.top-(innerWidth<=760?44:64))+'px',width:f.width+'px'});
  Object.assign(text.style,{left:f.left+'px',top:f.top+'px',width:f.width+'px'});text.style.setProperty('--intro-text-top',f.top+'px');
@@ -86,6 +110,7 @@ function tick(now){const delta=lastFrame?Math.min(now-lastFrame,100):0;lastFrame
 }requestAnimationFrame(tick);
 function show(n){cancel();step=n;overlay.dataset.step=n;document.getElementById('intro-progress').textContent=String(n).padStart(2,'0')+' / 9';later(()=>n===9?handoff():show(n+1),durations[n-1]);
  dots.forEach((d,i)=>d.classList.toggle('lit',n>=9||order.indexOf(i)<=n-4));halos.forEach((d,i)=>d.classList.toggle('lit',n<9&&order.indexOf(i)<=n-4));names.forEach((t,i)=>t.style.opacity=(n>=9||order.indexOf(i)<=n-4)?1:0);rings.forEach(t=>t.style.opacity=0);spark.style.opacity=0;
+ overlay.querySelector(".intro-copy").scrollTop=0;
  const detail=document.getElementById('intro-detail');detail.innerHTML=n>=4&&n<=8?'<p class="trait-copy">'+copy[n-4]+'</p>':'';
  if(n>=4&&n<=8){
   const prose=detail.firstElementChild,i=order[n-4];prose.style.opacity=0;

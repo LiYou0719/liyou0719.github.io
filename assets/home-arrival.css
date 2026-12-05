@@ -72,3 +72,15 @@ body{--arrival-ease:cubic-bezier(.22,1,.36,1)}main{max-width:1300px}.hero{paddin
   #arrival .intro-copy {top:calc(52px + 15svh)!important}
   #arrival > .arrival-greeting {top:calc(12px + 15svh)!important}
 }
+
+#work {touch-action:pan-y pinch-zoom}
+#arrival[data-step] .arrival-statement {position:static;top:auto}
+@media(max-width:760px){
+ #arrival {--plot:min(var(--chart-height),43svh);--copy-y:calc(66px + var(--plot))}
+ #arrival #arrival-map {top:66px!important;height:var(--plot)!important}
+ #arrival > .arrival-greeting {top:calc(var(--copy-y) - 42px)!important}
+ #arrival[data-step] .intro-copy {top:var(--copy-y)!important;padding:0;max-height:calc(100svh - var(--copy-y) - 72px);overflow:auto}
+ #arrival[data-step] .arrival-statement h2 {font-size:clamp(20px,min(6.4vw,3.5svh),28px)!important;margin:0}
+ #arrival[data-step] #intro-detail {min-height:0;margin-top:12px}
+ #arrival[data-step] #intro-detail .trait-copy {font-size:clamp(14px,2.25svh,16px)!important;line-height:1.45!important}
+}
