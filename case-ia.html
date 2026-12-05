@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A settings menu redesign, but was it solving the right problem? · Guanjie Li</title>
+<meta name="description" content="Our PM and designer proposed a new personalization settings menu to address low satisfaction and misuse, without knowing why the existing menu was failing users. I persuaded them to step back and investigate what users wanted to change about their feeds. What did the redesign actually need to solve?">
+<link rel="stylesheet" href="assets/portfolio.css">
+<link rel="stylesheet" href="assets/case-navigation.css">
+<link rel="stylesheet" href="assets/design-system.css">
+<link rel="stylesheet" href="assets/reviewed-story.css?v=visual2">
+<link rel="stylesheet" href="assets/story-visuals.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap">
+</head><body data-case="ia">
+<header class="portfolio-header"><a class="portfolio-brand" href="index.html#work">Guanjie Li<span class="portfolio-role">UX research portfolio</span></a><nav aria-label="Personal links"><a href="index.html#work" aria-current="true">Portfolio</a><a href="https://guanjie.li/Thinking-out-louder/">Blog</a><a href="assets/resume.pdf">Resume</a><a href="https://www.linkedin.com/in/guanjie-li-5997b980/">LinkedIn</a></nav></header>
+<main class="case-reader">
+<aside><p class="eyebrow">Meta Platforms · Personalization settings</p>
+<details class="chapter-menu" open><summary>On this page <span class="current-chapter"></span></summary><nav aria-label="Case contents">
+<a href="#context">Reframe the request</a>
+<a href="#journey-section">Diagnose the journey</a>
+<a href="#priority">Make the investment choice</a>
+<a href="#research">Lead the research into a shipped solution</a>
+</nav></details>
+<div class="profile-control"></div></aside>
+<article class="case-body"><section class="chapter" id="context">
+<p class="eyebrow">Reframe the request</p>
+<h1 tabindex="-1">The settings redesign needed a clearer understanding of what users wanted to change.</h1>
+<p>Our personalization settings menu let people influence their feed experience. It combined controls that directly changed the feed with more technical, compliance-related controls affecting the underlying algorithm.</p>
+<p>Satisfaction remained low, and behavioral metrics showed unexpectedly high use of some specialized settings. PM and Design proposed a new menu that emphasized the value of settings, assuming users were misusing them because they did not understand that value.</p>
+<div class="case-note"><strong class="note-tag">The challenge</strong><p>The metrics showed which controls people changed, but not what they hoped to accomplish. I persuaded the product team to investigate user goals before testing the proposed UI, so we could judge whether the redesign addressed the reason people came to settings.</p></div>
+</section>
+<section class="chapter" id="journey-section">
+<p class="eyebrow">Diagnose the journey</p>
+<h2 tabindex="-1">Users were unlikely to return and correct a setting that missed their goal.</h2>
+<p>I designed and conducted interviews with people who had used the settings. Participants described looking for controls after frustration with their feed had accumulated. Technical language made it difficult to find a relevant control or anticipate its effect, and some switched off multiple settings without a clear expectation of the result.</p>
+<p>I organized the journey into five sources of friction:</p>
+<ol class="story-flow" aria-label="Five stages of using feed settings">
+<li><strong>Awareness</strong><p>Recognize that settings could help with a frustrating feed experience.</p></li>
+<li><strong>Navigation</strong><p>Find a control relevant to the desired change.</p></li>
+<li><strong>Comprehension</strong><p>Understand what the control meant.</p></li>
+<li><strong>Prediction</strong><p>Anticipate what changing it would do.</p></li>
+<li><strong>Evaluation</strong><p>Recognize whether the feed had improved.</p></li>
+</ol>
+<p>To examine how the interview findings related to broader usage, I designed a behavioral-log exploration and mentored the Data Science intern who carried it out. The logs showed limited return activity after users changed controls, consistent with the interview accounts. Interviews explained the goals and frustration behind those actions.</p>
+<p>This made the initial settings visit especially consequential: users could leave with an unintended change and were unlikely to return to correct it. I reframed the redesign objective around helping people choose the right control for their feed goal on that visit. Explaining the value of settings alone would not achieve that.</p>
+</section>
+<section class="chapter" id="priority">
+<p class="eyebrow">Make the investment choice</p>
+<h2 tabindex="-1">I helped the team weigh user value against feasibility and the cost of unmet expectations.</h2>
+<ol class="story-flow investment" aria-label="Investment choice across the settings journey">
+<li><strong>Awareness</strong></li>
+<li class="chosen"><div class="stage-heading"><strong>Navigation</strong><small>Prioritized</small></div><p>Medium effort<br>High impact</p></li>
+<li><strong>Comprehension</strong></li>
+<li class="deferred"><div class="stage-heading"><strong>Prediction</strong><small>Deferred</small></div><p>Extremely high effort<br>Medium impact</p></li>
+<li><strong>Evaluation</strong></li>
+</ol>
+<p>The journey exposed several opportunities. PM favored prediction: helping users anticipate how a setting would change their feed. But a prediction feature could lead people to expect an accurate account of what would appear after they changed a control, which the team could not reliably deliver.</p>
+<p>I brought the engineering lead into the discussion to establish the investment required to meet those expectations. This made trust part of the prioritization decision: an appealing but unreliable explanation could leave people more disappointed with the controls.</p>
+<p>Navigation offered strong expected value with greater feasibility. Product and Engineering agreed to prioritize the information architecture, helping users reach controls that matched their goals before investing in the harder prediction problem.</p>
+</section>
+<section class="chapter" id="research">
+<p class="eyebrow">Lead the research into a shipped solution</p>
+<h2 tabindex="-1">I scoped the next study around how users grouped the controls they needed.</h2>
+<p>With navigation established as the priority, I designed a card-sorting study and supervised and mentored the UXR intern who executed it. The study examined how users grouped controls to inform changes to the existing information architecture.</p>
+<p>The resulting grouping put controls with direct feed effects in the default tab and more technical controls in another tab. It made options most closely connected to users’ feed goals easier to reach while keeping the other controls available. The information architecture was adopted and launched.</p>
+<p>The project also required coordination with Facebook and Instagram feed teams, connecting the settings redesign to the feed experiences it was meant to influence.</p>
+<div class="case-note"><strong class="note-tag">What changed</strong><p>A concept test focused on communicating value, as originally requested by the product manager, could have endorsed a menu that still left frustrated users unable to act on their goals. Instead, I led the research from users’ mental models through behavioral-log analysis to a focused information architecture study. This shifted the redesign from explaining why settings were valuable to helping users find the right control.</p></div>
+</section>
+<nav aria-label="Story navigation" class="reader-actions"><a class="back" hidden>Back</a><a class="next" href="index.html#work">All cases</a></nav>
+</article></main>
+<script src="assets/reviewed-cases.js"></script>
+<script src="assets/reviewed-story.js?v=dec1"></script>
+</body></html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How could I guide algorithm development during a PM gap? · Guanjie Li</title>
+<meta name="description" content="Our engineers were improving a personalization algorithm during a PM gap. I saw an opportunity for UXR to help establish direction and stepped in to lead the research. I anticipated that users could discuss their feed experience more readily than the underlying algorithm. How could I gather feedback useful for development?">
+<link rel="stylesheet" href="assets/portfolio.css">
+<link rel="stylesheet" href="assets/case-navigation.css">
+<link rel="stylesheet" href="assets/design-system.css">
+<link rel="stylesheet" href="assets/reviewed-story.css?v=visual2">
+<link rel="stylesheet" href="assets/story-visuals.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap">
+</head><body data-case="algorithm">
+<header class="portfolio-header"><a class="portfolio-brand" href="index.html#work">Guanjie Li<span class="portfolio-role">UX research portfolio</span></a><nav aria-label="Personal links"><a href="index.html#work" aria-current="true">Portfolio</a><a href="https://guanjie.li/Thinking-out-louder/">Blog</a><a href="assets/resume.pdf">Resume</a><a href="https://www.linkedin.com/in/guanjie-li-5997b980/">LinkedIn</a></nav></header>
+<main class="case-reader">
+<aside><p class="eyebrow">Meta Platforms · Algorithm behavior and user control</p>
+<details class="chapter-menu" open><summary>On this page <span class="current-chapter"></span></summary><nav aria-label="Case contents">
+<a href="#context">Define what Engineering needed to learn</a>
+<a href="#personification">Give users language for an opaque system</a>
+<a href="#wizard">Preserve the behavior without building the whole interface</a>
+<a href="#requirements">Translate the evidence into development priorities</a>
+</nav></details>
+<div class="profile-control"></div></aside>
+<article class="case-body"><section class="chapter" id="context">
+<p class="eyebrow">Define what Engineering needed to learn</p>
+<h1 tabindex="-1">Before tuning the algorithm, we needed to understand what made its responses valuable to users.</h1>
+<div class="case-note"><strong class="note-tag">The challenge</strong><p>Engineering wanted to improve the controllability of a feed personalization algorithm. When people asked for a change, how closely did the resulting feed match what they intended? With the PM temporarily unavailable, engineers needed user direction: did the current approach address a meaningful need, and which behaviors should they refine next? They had not yet considered how UXR could help answer those questions.</p></div>
+<p>I proactively stepped in and took ownership of framing the user questions and designing the research. I tried the algorithm demo and joined engineering discussions to understand the behavior being developed. The study needed to connect perceived value with expectations of control, then examine where real algorithm responses met or missed those expectations.</p>
+<p>This distinction mattered for the next investment. Evidence supporting the value proposition would guide refinement; evidence of unmet needs could require a different product direction. An evaluation limited to whether the demo functioned would not answer either question.</p>
+</section>
+<section class="chapter" id="personification">
+<p class="eyebrow">Give users language for an opaque system</p>
+<h2 tabindex="-1">Personification made expectations easier to discuss.</h2>
+<p>When designing the study, I anticipated that users could discuss their feed experience more readily than the abstract algorithm behind it. I chose personification to make that conversation concrete.</p>
+<figure class="logic-figure branching" aria-label="How personification elicited research signals"><div class="prompt-root"><small>Personification</small><strong>Imagine the algorithm as a person.</strong></div><div class="branches"><div><small>Interview prompt</small><p><q>How would you describe its personality or behavior? What makes you say that?</q></p><small>Research objective</small><strong>Understand current impressions and identify the pain points behind them.</strong></div><div><small>Interview prompt</small><p><q>What would you like it to do differently, and how?</q></p><small>Research objective</small><strong>Understand user expectations and translate them into desired algorithm behaviors.</strong></div></div></figure>
+<p>The exercise surfaced expectations we could then explore through interaction with the demo, connecting how people described the relationship to how they evaluated actual responses.</p>
+</section>
+<section class="chapter" id="wizard">
+<p class="eyebrow">Preserve the behavior without building the whole interface</p>
+<h2 tabindex="-1">Participants evaluated live outputs through a researcher-operated demo.</h2>
+<p>Static mocks could show selected examples, but could not represent how the algorithm responded to a participant’s input. A full participant-facing interactive prototype would require substantial engineering work.</p>
+<table class="story-table"><thead><tr><th scope="col">Approach</th><th scope="col">Prototype needed</th><th scope="col">Algorithm demonstration</th></tr></thead><tbody><tr><th scope="row">Hi-fi concept testing</th><td>Interactive prototype requiring substantial engineering time to build</td><td>Live algorithm outputs</td></tr><tr><th scope="row">Low-fi concept testing</th><td>Static mocks</td><td>Preselected example outputs</td></tr><tr class="selected"><th scope="row">Wizard of Oz <small>Selected</small></th><td>Existing demo operated by the researcher</td><td>Live algorithm outputs</td></tr></tbody></table>
+<p>I used the existing demo in a Wizard-of-Oz-style setup: I operated it, and the algorithm produced the outputs participants evaluated. This preserved the dynamic behavior central to the question while avoiding the work of building the full interface.</p>
+<p>The setup was designed to study responses and perceived value. It was not a test of how independently users could discover and operate a finished control interface.</p>
+</section>
+<section class="chapter" id="requirements">
+<p class="eyebrow">Translate the evidence into development priorities</p>
+<h2 tabindex="-1">The research connected user expectations to algorithm and product requirements.</h2>
+<p>The study gave Engineering evidence supporting continued development and identified where the algorithm’s responses fell short of the changes users intended. I worked directly with machine-learning engineers to translate user needs into product and algorithm requirements, informing the next quantitative exploration of parameter tuning.</p>
+<div class="case-note"><strong class="note-tag">What changed</strong><p>During the PM gap, the research gave Engineering a concrete way to improve controllability. We identified which responses to tune so that changes to the feed would better match users’ intentions.</p></div>
+</section>
+<nav aria-label="Story navigation" class="reader-actions"><a class="back" hidden>Back</a><a class="next" href="index.html#work">All cases</a></nav>
+</article></main>
+<script src="assets/reviewed-cases.js"></script>
+<script src="assets/reviewed-story.js?v=dec1"></script>
+</body></html>
