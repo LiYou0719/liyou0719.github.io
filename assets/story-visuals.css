@@ -184,8 +184,9 @@
 }
 
 @media(max-width:675px){
- .perspectives button[aria-expanded=true] {border-radius:8px 8px 0 0}
- .perspectives .matrix-caption {background:#e5eee8;border:0;padding:14px 16px;border-radius:0 0 8px 8px;margin-bottom:12px}
+ .perspectives button[aria-expanded] {border-radius:0}
+ .perspectives > div {background:#e5eee8;padding:0 8px 8px;border-radius:0 0 8px 8px}
+ .perspectives .matrix-caption {background:#e5eee8;border:0;padding:14px 8px;margin:0}
  .perspectives .matrix-caption p {color:#20231f;line-height:1.55}
  .perspectives .role-matrix {border-radius:8px;overflow:hidden}
  .perspectives .role-matrix tbody th:first-child {
