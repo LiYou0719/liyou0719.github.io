@@ -67,9 +67,26 @@ work.addEventListener('click', e => {
 }, true);
 const hoverTargets=[caseLink,document.getElementById('choices'),root];
 hoverTargets.forEach(node=>{node.addEventListener('pointerenter',()=>{hovering=true});node.addEventListener('pointerleave',()=>{hovering=false});node.addEventListener('focusin',stopRotation);node.addEventListener('touchstart',stopRotation,{passive:true})});
-setInterval(()=>{document.getElementById('choices').classList.toggle('is-rotating',!paused&&!hovering&&!introRunning&&!document.hidden);if(!paused&&!hovering&&!introRunning&&!document.hidden&&Date.now()-lastSelection>=10000)select((active+1)%cases.length)},500);select(0);
+setInterval(()=>{document.getElementById('choices').classList.toggle('is-rotating',!paused&&!hovering&&!introRunning&&!document.hidden);if(!paused&&!hovering&&!introRunning&&!document.hidden&&Date.now()-lastSelection>=10000)select((active+1)%cases.length)},500);
+const requested = cases.findIndex(c=>c.id===new URLSearchParams(location.search).get('case'));
+select(Math.max(requested,0));
+if(requested>=0) stopRotation();
+for(const delta of [-1,1]){
+ const button=document.createElement('button');
+ button.type='button';
+ button.className='case-step '+(delta<0?'previous':'following');
+ button.setAttribute('aria-label',delta<0?'Previous case':'Next case');
+ button.onclick=()=>{stopRotation();select((active+delta+cases.length)%cases.length)};
+ root.parentElement.append(button);
+}
 const guide=document.getElementById('radar-guide');
-document.getElementById('read-radar').addEventListener('click',()=>{stopRotation();guide.showModal()});
+document.getElementById('read-radar').addEventListener('click',()=>{stopRotation();
+ const heading = guide.querySelector('h2');
+ heading.tabIndex=-1;
+ heading.toggleAttribute('autofocus',matchMedia('(max-width:900px)').matches);
+ guide.showModal();
+ if(heading.hasAttribute("autofocus")) heading.focus({preventScroll:true});
+});
 document.getElementById('close-radar-guide').addEventListener('click',()=>guide.close());
 guide.addEventListener('click',e=>{if(e.target===guide){const r=guide.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)guide.close()}});
 

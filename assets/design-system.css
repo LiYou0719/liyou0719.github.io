@@ -242,3 +242,18 @@ body :is(.portfolio-header,.site-header__inner) nav a {display:flex;align-items:
  .case-reader .chapter-menu summary {min-height:64px}
  .case-reader .chapter {scroll-margin-top:calc(var(--header-height,57px) + 64px)}
 }
+
+.case-step {display:none}
+@media(max-width:900px){
+ dialog h2[autofocus]:focus {outline:none}
+ .case-reader .chapter + .chapter {border-top:1px solid var(--rule);padding-top:36px}
+ .pulse-diagram .pulse-stack > .pending {opacity:1}
+}
+@media(max-width:760px){
+ #work .chart-column {position:relative}
+ #work .case-step {display:grid;place-items:center;position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:none;background:none;color:#315f53;padding:0;cursor:pointer}
+ .case-step.previous {left:0}
+ .case-step.following {right:0}
+ .case-step::after {content:"";width:11px;height:11px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
+ .case-step.previous::after {transform:rotate(-135deg)}
+}

@@ -175,7 +175,7 @@ function render(){
        const answer=item.matches('.pulse-answer,.pulse-result,.pulse-constraint');
        const frames=arrow
          ? [{transform:'scaleY(0)'},{transform:'scaleY(1)'}]
-         : [{opacity:0},{opacity:1}];
+         : [{opacity:innerWidth<=900 ? .8 : 0},{opacity:1}];
        item.animate(frames,{
          delay:arrow ? arrowStart : answer ? answerStart : 0,
          duration:420, easing:'ease-out', fill:'backwards'
@@ -202,6 +202,27 @@ function render(){
    row.classList.add('pending');
    reveal.observe(row);
  }
+ let lastY=scrollY, lastTime=performance.now();
+ function catchUp(){
+   const now=performance.now(), dy=scrollY-lastY;
+   const rushing=dy<0 || dy>Math.max(16,Math.min(90,now-lastTime)*0.85);
+   lastY=scrollY; lastTime=now;
+   if(innerWidth>900 || !narrow() || !compact.offsetHeight) return;
+   const limit=rushing ? innerHeight : innerHeight*.42;
+   for(const row of compact.children){
+     const top=row.getBoundingClientRect().top;
+     if(top>=limit)break;
+     if(row===playingRow && !rushing && top>125)continue;
+     waiting.delete(row);
+     row.classList.remove('pending');
+     reveal.unobserve(row);
+     if(row===playingRow)finishRow();
+   }
+   playNextRow();
+ }
+ addEventListener('scroll',catchUp,{passive:true});
+ addEventListener('pageshow',catchUp);
+ addEventListener('resize',catchUp);
  let previous, lastWidth;
  function activate(enabled) {
    if(reduced.matches) { finishRow(); playNextRow(); }

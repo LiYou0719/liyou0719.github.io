@@ -9,7 +9,9 @@ const contents = Array.from(menu.querySelectorAll('a'));
 const compact = matchMedia('(max-width: 900px)');
 const next = document.querySelector('.reader-actions .next');
 const back = document.querySelector('.reader-actions .back');
-const home = next.href;
+const destination = new URL(next.href);
+destination.searchParams.set('case',portfolioCases[(portfolioCases.indexOf(current)+1)%portfolioCases.length].id);
+const home = destination.href;
 const dialog = document.createElement('dialog');
 dialog.className = 'profile-dialog';
 dialog.setAttribute('aria-labelledby', 'profile-heading');
@@ -46,7 +48,13 @@ const profileLabel = document.createElement('span');
 profileLabel.textContent = 'View radar';
 profile.append(thumbnail, profileLabel);
 profile.setAttribute('aria-haspopup', 'dialog');
-profile.onclick = () => dialog.showModal();
+profile.onclick = () => {
+ const heading = dialog.querySelector('h2');
+ heading.tabIndex=-1;
+ heading.toggleAttribute('autofocus',matchMedia('(max-width:900px)').matches);
+ dialog.showModal();
+ if(heading.hasAttribute("autofocus")) heading.focus({preventScroll:true});
+};
 document.querySelector('.profile-control').append(profile);
 
 const currentChapter = menu.querySelector('.current-chapter');

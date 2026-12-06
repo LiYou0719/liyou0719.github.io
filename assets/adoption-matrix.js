@@ -64,9 +64,38 @@ for (const story of document.querySelectorAll('[data-matrix]')) {
     passages = Array.from(chapter.querySelectorAll(':scope > p')).filter(p => p.firstElementChild?.tagName === 'STRONG').slice(0, views.length);
   }
   caption.append(...passages);
+  const small = matchMedia('(max-width:675px)');
+  const panel = document.createElement('div');
+  panel.id = 'perspective-'+key;
+  let selected=0;
+  function arrange() {
+    const buttons=controls.querySelectorAll(':scope > button');
+    buttons.forEach((button,i)=>{
+      if(small.matches){
+        button.setAttribute('aria-expanded',String(i===selected));
+        button.setAttribute('aria-controls',panel.id);
+      } else {
+        button.removeAttribute('aria-expanded');
+        button.removeAttribute('aria-controls');
+      }
+    });
+    if(small.matches){
+      panel.append(caption,matrix);
+      if(selected>=0) buttons[selected].after(panel);
+      else controls.append(panel);
+      panel.hidden=selected<0;
+    }else{
+      story.append(matrix,caption);
+      panel.remove();
+    }
+  }
+  small.addEventListener('change',()=>show(Math.max(0,selected)));
   function show(index) {
+    selected=index;
+    arrange();
     const view = views[index];
-    Array.from(controls.children).forEach((button, i) => button.setAttribute('aria-pressed', String(index === i)));
+    Array.from(controls.querySelectorAll(":scope > button")).forEach((button, i) => button.setAttribute('aria-pressed', String(index === i)));
+    if(index<0) return;
     passages.forEach((p,i) => { p.hidden = i !== index; });
     for (const cell of matrix.querySelectorAll('[data-cell]')) {
       const id = cell.dataset.cell;
@@ -90,7 +119,10 @@ for (const story of document.querySelectorAll('[data-matrix]')) {
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = view.label;
-    button.addEventListener('click', () => show(index));
+    button.addEventListener('click', () => {
+      show(small.matches && index===selected ? -1 : index);
+      if(small.matches) button.scrollIntoView({block:'start',behavior:'instant'});
+    });
     controls.append(button);
   });
   show(0);
