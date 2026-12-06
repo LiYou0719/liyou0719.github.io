@@ -250,10 +250,13 @@ body :is(.portfolio-header,.site-header__inner) nav a {display:flex;align-items:
  .pulse-diagram .pulse-stack > .pending {opacity:1}
 }
 @media(max-width:760px){
- #work .chart-column {position:relative}
- #work .case-step {display:grid;place-items:center;position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:none;background:none;color:#315f53;padding:0;cursor:pointer}
+ #work .chart-column {display:block;position:relative;width:100%;flex:none}
+ #work .chart-column #radar {display:block;margin-inline:auto}
+ #work .case-step {display:grid;place-items:center;position:absolute;top:50%;transform:translateY(-50%);z-index:1;width:44px;height:44px;border:none;background:none;color:#315f53;padding:0;cursor:pointer}
  .case-step.previous {left:0}
  .case-step.following {right:0}
  .case-step::after {content:"";width:11px;height:11px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
  .case-step.previous::after {transform:rotate(-135deg)}
 }
+@media(min-width:761px){#work {touch-action:auto}}
+@media(max-width:760px){#work .case-step{border-radius:50%;-webkit-tap-highlight-color:transparent}#work .case-step:active{background:#e5eee8}}

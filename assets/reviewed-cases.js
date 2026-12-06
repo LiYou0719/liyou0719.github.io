@@ -247,7 +247,7 @@ const portfolioCases = [
     "id": "algorithm",
     "href": "case-algorithm.html",
     "tag": "Meta Platforms · Algorithm behavior and user control",
-    "title": "How to guide algorithm development during a PM gap",
+    "title": "How to guide algorithm development during a PM gap?",
     "summary": "Our engineers were improving a personalization algorithm during a PM gap. I saw an opportunity for UXR to help establish direction and stepped in to lead the research. I anticipated that users could discuss their feed experience more readily than the underlying algorithm. How could I gather feedback useful for development?",
     "scores": [
       3,

@@ -182,3 +182,15 @@
  .matrix-story .role-matrix td:not(.active) {opacity:1;color:#afc0af;font-size:13px;line-height:1.45;padding:6px 12px;margin-block:2px}
  .role-matrix td:not(.active) .compact-role {font-size:12px;color:#bacaba;margin-bottom:1px}
 }
+
+@media(max-width:675px){
+ .perspectives button[aria-expanded=true] {border-radius:8px 8px 0 0}
+ .perspectives .matrix-caption {background:#e5eee8;border:0;padding:14px 16px;border-radius:0 0 8px 8px;margin-bottom:12px}
+ .perspectives .matrix-caption p {color:#20231f;line-height:1.55}
+ .perspectives .role-matrix {border-radius:8px;overflow:hidden}
+ .perspectives .role-matrix tbody th:first-child {
+   padding:10px 16px;border:0;font-weight:700;color:#172b20;
+   background:var(--tone);background:color-mix(in srgb,var(--tone) 55%,#f4f1ea)
+ }
+ .perspectives .role-matrix tbody td:not(.active) {border-color:transparent}
+}

@@ -46,14 +46,14 @@ const work = document.getElementById('work');
 let swipeStart, suppressClick = false;
 work.addEventListener('touchstart', e => {
  suppressClick = false;
- swipeStart = e.touches.length === 1 && !e.target.closest('button,dialog') ? e.touches[0] : null;
+ swipeStart = innerWidth<=760 && e.touches.length === 1 && !e.target.closest('button,dialog') ? e.touches[0] : null;
  if(swipeStart) lastSelection = Date.now();
 }, {passive:true});
 work.addEventListener('touchcancel', () => swipeStart = null);
 work.addEventListener('touchend', e => {
  const start = swipeStart;
  swipeStart = null;
- if(!start || e.touches.length) return;
+ if(innerWidth>760 || !start || e.touches.length) return;
  const end = e.changedTouches[0], dx = end.clientX-start.clientX;
  if(Math.abs(dx)<42 || Math.abs(dx)<1.5*Math.abs(end.clientY-start.clientY)) return;
  if(e.cancelable) e.preventDefault();
