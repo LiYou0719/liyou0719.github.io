@@ -124,67 +124,6 @@ const portfolioCases = [
     "color": "#8c719b"
   },
   {
-    "id": "ai-pulse-survey",
-    "radarGuide": "The chart shows what I think this case demonstrates best across five dimensions. Emphasis increases from the inner ring (1) to the outer ring (4). A 1 means limited emphasis. A 4 means the dimension is central to the case and supported by concrete evidence. The scores do not measure ability.",
-    "href": "case-ai-pulse-survey.html",
-    "tag": "Thomson Reuters · AI product strategy",
-    "title": "Grounding longer-term AI strategy in a 3-minute survey",
-    "summary": "Attendees at an industry conference had little time to spare. So we kept our survey on AI use short and straightforward. Usage trends were easy to spot, but the AI market moved fast. Could the same data guide product decisions long after those trends changed?",
-    "scores": [
-      1,
-      3,
-      1,
-      3,
-      4
-    ],
-    "evidence": [
-      {
-        "axis": "Technical domain depth",
-        "score": 1,
-        "copy": "The analysis focused on reported AI tool use and barriers to wider AI use. Product implementation was background context.",
-        "sections": [
-          "survey"
-        ]
-      },
-      {
-        "axis": "Systems and ecosystem breadth",
-        "score": 3,
-        "copy": "I examined where our AI product fit among competitors. I looked at industry segments, AI tool combinations, and links between usage levels.",
-        "sections": [
-          "questions"
-        ]
-      },
-      {
-        "axis": "Cross-functional impact",
-        "score": 1,
-        "copy": "This project is recent, so the findings and our product team’s actions remain confidential.",
-        "sections": [
-          "recommendations"
-        ]
-      },
-      {
-        "axis": "UXR roadmapping and triangulation",
-        "score": 3,
-        "copy": "I chose comparisons based on the decisions our product team faced. I then combined evidence on audiences, AI tool use, and barriers to guide follow-up.",
-        "sections": [
-          "strategy"
-        ]
-      },
-      {
-        "axis": "Methodological rigor",
-        "score": 4,
-        "copy": "I went beyond descriptive statistics. Product questions guided my choice of comparisons and statistical methods.",
-        "sections": [
-          "questions"
-        ]
-      }
-    ],
-    "highlights": [
-      "Quant analysis guided by product judgment"
-    ],
-    "color": "#397c78"
-  },
-  {
     "id": "architecture",
     "radarGuide": "The chart shows what I think this case demonstrates best across five dimensions. Emphasis increases from the inner ring (1) to the outer ring (4). A 1 means limited emphasis. A 4 means the dimension is central to the case and supported by concrete evidence. The scores do not measure ability.",
     "href": "case-architecture.html",
@@ -247,68 +186,6 @@ const portfolioCases = [
     "color": "#ac6c3c"
   },
   {
-    "id": "algorithm",
-    "radarGuide": "The chart shows what I think this case demonstrates best across five dimensions. Emphasis increases from the inner ring (1) to the outer ring (4). A 1 means limited emphasis. A 4 means the dimension is central to the case and supported by concrete evidence. The scores do not measure ability.",
-    "href": "case-algorithm.html",
-    "tag": "Meta Platforms · Algorithm behavior and user control",
-    "title": "Stepping in to guide algorithm development with user feedback",
-    "summary": "Our engineers were refining a personalization algorithm. With our product manager temporarily unavailable, they were unsure what to prioritize next. I proposed using feedback from users to guide next steps. But an algorithm can feel abstract. How could I help users give concrete feedback on algorithm behavior?",
-    "scores": [
-      3,
-      1,
-      3,
-      2,
-      4
-    ],
-    "evidence": [
-      {
-        "axis": "Technical domain depth",
-        "score": 3,
-        "copy": "I compared users’ expectations of control with the algorithm’s live responses. That helped identify algorithm parameters to tune.",
-        "sections": [
-          "wizard"
-        ]
-      },
-      {
-        "axis": "Systems and ecosystem breadth",
-        "score": 1,
-        "copy": "The algorithm was part of a broader personalization system. I focused on how users expected it to respond. Dependencies across products and teams were not the focus of this study.",
-        "sections": [
-          "context"
-        ]
-      },
-      {
-        "axis": "Cross-functional impact",
-        "score": 3,
-        "copy": "With our product manager temporarily unavailable, engineers needed help setting priorities. I proposed gathering user feedback, framed the research questions, and led the study. The findings helped Engineering define priorities and requirements.",
-        "sections": [
-          "requirements"
-        ]
-      },
-      {
-        "axis": "UXR roadmapping and triangulation",
-        "score": 2,
-        "copy": "Personification helped users describe how they expected the algorithm to behave. I compared those expectations with their evaluations of live responses.",
-        "sections": [
-          "personification"
-        ]
-      },
-      {
-        "axis": "Methodological rigor",
-        "score": 4,
-        "copy": "Personification helped users describe what they expected. I operated the algorithm demo so participants could evaluate live responses to their own requests.",
-        "sections": [
-          "wizard"
-        ]
-      }
-    ],
-    "highlights": [
-      "Partnering with ML engineers",
-      "A lesson for LLM research"
-    ],
-    "color": "#9a7c31"
-  },
-  {
     "id": "notice",
     "radarGuide": "The chart shows what I think this case demonstrates best across five dimensions. Emphasis increases from the inner ring (1) to the outer ring (4). A 1 means limited emphasis. A 4 means the dimension is central to the case and supported by concrete evidence. The scores do not measure ability.",
     "href": "case-user-notice.html",
@@ -369,5 +246,128 @@ const portfolioCases = [
       "Maximizing validity within constraints"
     ],
     "color": "#577d92"
+  },
+  {
+    "id": "ai-pulse-survey",
+    "radarGuide": "The chart shows what I think this case demonstrates best across five dimensions. Emphasis increases from the inner ring (1) to the outer ring (4). A 1 means limited emphasis. A 4 means the dimension is central to the case and supported by concrete evidence. The scores do not measure ability.",
+    "href": "case-ai-pulse-survey.html",
+    "tag": "Thomson Reuters · AI product strategy",
+    "title": "Grounding longer-term AI strategy in a 3-minute survey",
+    "summary": "Attendees at an industry conference had little time to spare. So we kept our survey on AI use short and straightforward. Usage trends were easy to spot, but the AI market moved fast. Could the same data guide product decisions long after those trends changed?",
+    "scores": [
+      1,
+      3,
+      1,
+      3,
+      4
+    ],
+    "evidence": [
+      {
+        "axis": "Technical domain depth",
+        "score": 1,
+        "copy": "The analysis focused on reported AI tool use and barriers to wider AI use. Product implementation was background context.",
+        "sections": [
+          "survey"
+        ]
+      },
+      {
+        "axis": "Systems and ecosystem breadth",
+        "score": 3,
+        "copy": "I examined where our AI product fit among competitors. I looked at industry segments, AI tool combinations, and links between usage levels.",
+        "sections": [
+          "questions"
+        ]
+      },
+      {
+        "axis": "Cross-functional impact",
+        "score": 1,
+        "copy": "This project is recent, so the findings and our product team’s actions remain confidential.",
+        "sections": [
+          "recommendations"
+        ]
+      },
+      {
+        "axis": "UXR roadmapping and triangulation",
+        "score": 3,
+        "copy": "I chose comparisons based on the decisions our product team faced. I then combined evidence on audiences, AI tool use, and barriers to guide follow-up.",
+        "sections": [
+          "strategy"
+        ]
+      },
+      {
+        "axis": "Methodological rigor",
+        "score": 4,
+        "copy": "I went beyond descriptive statistics. Product questions guided my choice of comparisons and statistical methods.",
+        "sections": [
+          "questions"
+        ]
+      }
+    ],
+    "highlights": [
+      "Quant analysis guided by product judgment"
+    ],
+    "color": "#397c78"
+  },
+  {
+    "id": "algorithm",
+    "radarGuide": "The chart shows what I think this case demonstrates best across five dimensions. Emphasis increases from the inner ring (1) to the outer ring (4). A 1 means limited emphasis. A 4 means the dimension is central to the case and supported by concrete evidence. The scores do not measure ability.",
+    "href": "case-algorithm.html",
+    "tag": "Meta Platforms · Algorithm behavior and user control",
+    "title": "Stepping in to guide algorithm development with user feedback",
+    "summary": "Our engineers were refining a personalization algorithm. With our product manager temporarily unavailable, they were unsure what to prioritize next. I proposed using feedback from users to guide next steps. But an algorithm can feel abstract. How could I help users give concrete feedback on algorithm behavior?",
+    "scores": [
+      3,
+      1,
+      3,
+      2,
+      4
+    ],
+    "evidence": [
+      {
+        "axis": "Technical domain depth",
+        "score": 3,
+        "copy": "I compared users’ expectations of control with the algorithm’s live responses. That helped identify algorithm parameters to tune.",
+        "sections": [
+          "wizard"
+        ]
+      },
+      {
+        "axis": "Systems and ecosystem breadth",
+        "score": 1,
+        "copy": "The algorithm was part of a broader personalization system. I focused on how users expected it to respond. Dependencies across products and teams were not the focus of this study.",
+        "sections": [
+          "context"
+        ]
+      },
+      {
+        "axis": "Cross-functional impact",
+        "score": 3,
+        "copy": "With our product manager temporarily unavailable, engineers needed help setting priorities. I proposed gathering user feedback, framed the research questions, and led the study. The findings helped Engineering define priorities and requirements.",
+        "sections": [
+          "requirements"
+        ]
+      },
+      {
+        "axis": "UXR roadmapping and triangulation",
+        "score": 2,
+        "copy": "Personification helped users describe how they expected the algorithm to behave. I compared those expectations with their evaluations of live responses.",
+        "sections": [
+          "personification"
+        ]
+      },
+      {
+        "axis": "Methodological rigor",
+        "score": 4,
+        "copy": "Personification helped users describe what they expected. I operated the algorithm demo so participants could evaluate live responses to their own requests.",
+        "sections": [
+          "wizard"
+        ]
+      }
+    ],
+    "highlights": [
+      "Partnering with ML engineers",
+      "A lesson for LLM research"
+    ],
+    "color": "#9a7c31"
   }
 ];

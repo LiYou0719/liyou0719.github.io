@@ -93,13 +93,13 @@ guide.addEventListener('click',e=>{if(e.target===guide){const r=guide.getBoundin
 const overlay=document.getElementById('arrival'),map=document.getElementById('arrival-map');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const greeting=overlay.querySelector('.arrival-greeting');overlay.prepend(greeting);
-const order=[1,0,4,3,2],dots=[],halos=[],names=[],edges=[],spokes=[],rings=[];
+const order=[2,1,0,4,3],dots=[],halos=[],names=[],edges=[],spokes=[],rings=[];
 const copy = [
+  "I start with the decisions my stakeholders own and the constraints they face. I use research to clarify which paths are worth pursuing.",
   "I trace needs across user groups, products, and systems. That helps me spot gaps a single product team might miss.",
   "Complex domains make me curious. I like tinkering until I understand the mechanisms and constraints behind what users experience.",
   "My training in HCI and Data Science helps me adapt my methods to the question. Sometimes that means finding new signals in existing data.",
-  "I connect findings from new and past studies with product metrics. That helps me assess whether the product is on track and where research matters most.",
-  "I start with the decisions my stakeholders own and the constraints they face. I use research to clarify which paths are worth pursuing."
+  "I connect findings from new and past studies with product metrics. That helps me assess whether the product is on track and where research matters most."
 ];
 for(let l=1;l<4;l++){const r=el('polygon',{points:labels.map((_,i)=>pt(i,l*35).join(',')).join(' '),class:'intro-ring',fill:'none',stroke:'#c1cbb8'});map.append(r);rings.push(r)}
 order.forEach((i,k)=>{const a=pt(i,140),b=pt(order[(k+1)%5],140);const edge=el('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:'#c1cbb8','stroke-width':1,pathLength:1,class:'intro-edge'});map.append(edge);edges.push(edge)});
@@ -137,8 +137,8 @@ function show(n){cancel();step=n;overlay.dataset.step=n;document.getElementById(
   later(()=>animate(prose,[{opacity:0,transform:'translateY(20px)'},{opacity:1,transform:'translateY(0)'}],{duration:550,easing:'cubic-bezier(.22,1,.36,1)'}),450);
   later(()=>animate(prose,[{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(-14px)'}],{duration:260,easing:'ease-in'}),durations[n-1]-420);
  }
- if(n===8){spark.style.opacity=1;const target=pt(1,140),box=map.getBoundingClientRect(),text=document.querySelector('.arrival-statement').getBoundingClientRect(),scale=Math.min(box.width/540,box.height/460),ox=box.left+(box.width-540*scale)/2,oy=box.top+(box.height-460*scale)/2,source=[(text.left+text.width/2-ox)/scale-270,(text.top+text.height/2-oy)/scale-225];animate(spark,[{transform:'translate('+source[0]+'px,'+source[1]+'px)',opacity:0},{transform:'translate('+source[0]+'px,'+source[1]+'px)',opacity:1,offset:.25},{transform:'translate('+(target[0]-270)+'px,'+(target[1]-225)+'px)',opacity:1}],{duration:450,easing:'ease-in-out',fill:'none'});
- later(()=>{spark.style.opacity=0;names[1].style.opacity=1;edges.forEach((edge,k)=>{later(()=>draw(edge,240),k*240);later(()=>names[order[(k+1)%5]].style.opacity=1,(k+1)*240)});later(()=>spokes.forEach(s=>draw(s,400)),1200);rings.forEach((r,k)=>later(()=>{r.style.opacity=1;animate(r,[{transform:'scale(.1)',opacity:0},{transform:'scale(1)',opacity:1}],{duration:400,easing:'ease-out'})},1600+k*100))},450);
+ if(n===8){spark.style.opacity=1;const target=pt(order[0],140),box=map.getBoundingClientRect(),text=document.querySelector('.arrival-statement').getBoundingClientRect(),scale=Math.min(box.width/540,box.height/460),ox=box.left+(box.width-540*scale)/2,oy=box.top+(box.height-460*scale)/2,source=[(text.left+text.width/2-ox)/scale-270,(text.top+text.height/2-oy)/scale-225];animate(spark,[{transform:'translate('+source[0]+'px,'+source[1]+'px)',opacity:0},{transform:'translate('+source[0]+'px,'+source[1]+'px)',opacity:1,offset:.25},{transform:'translate('+(target[0]-270)+'px,'+(target[1]-225)+'px)',opacity:1}],{duration:450,easing:'ease-in-out',fill:'none'});
+ later(()=>{spark.style.opacity=0;names[order[0]].style.opacity=1;edges.forEach((edge,k)=>{later(()=>draw(edge,240),k*240);later(()=>names[order[(k+1)%5]].style.opacity=1,(k+1)*240)});later(()=>spokes.forEach(s=>draw(s,400)),1200);rings.forEach((r,k)=>later(()=>{r.style.opacity=1;animate(r,[{transform:'scale(.1)',opacity:0},{transform:'scale(1)',opacity:1}],{duration:400,easing:'ease-out'})},1600+k*100))},450);
  }
 }
 
