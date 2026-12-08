@@ -4,8 +4,8 @@
 <title>Diagnosing stalled adoption after repeated fixes fell short · Guanjie Li</title>
 <meta name="description" content="The CTOs of our customer organizations saw the value of LLM-assisted cloud operations. Their cloud ops teams would have to migrate. I traced how a need moved from frontline operators to cloud admins and decision makers. That showed our product team where adoption stalled.">
 <link rel="stylesheet" href="assets/portfolio.css?v=4a7aa420ca">
-<link rel="stylesheet" href="assets/case-navigation.css?v=df2bf6d05c">
-<link rel="stylesheet" href="assets/design-system.css?v=2e576c7528">
+<link rel="stylesheet" href="assets/case-navigation.css?v=13c2338250">
+<link rel="stylesheet" href="assets/design-system.css?v=c18c871e83">
 <link rel="stylesheet" href="assets/reviewed-story.css?v=9f3f7a7622">
 <link rel="stylesheet" href="assets/story-visuals.css?v=7daddf36d5">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap">
@@ -25,14 +25,14 @@
 <article class="case-body"><section class="chapter" id="challenge">
 <p class="eyebrow">Google Cloud Platform · Adoption diagnostics</p>
 <h1 tabindex="-1">Diagnosing stalled adoption after repeated fixes fell short</h1>
-<div class="case-note"><strong class="note-tag">The challenge</strong><p>Our product team was developing a solution for LLM-assisted cloud operations, and customers’ CTOs saw the value. Using the product required each customer’s cloud ops team to migrate to a different cloud structure. Even after we made onboarding easier, few customers migrated.</p></div>
+<div class="case-note"><strong class="note-tag">The challenge</strong><p>Our product team was developing a solution for LLM-assisted cloud operations. CTOs at our customer organizations saw the value. Using the product required each customer’s cloud ops team to migrate to a different cloud structure. Even after we made onboarding easier, few customers migrated.</p></div>
 <p>I owned the research roadmap for understanding why CTO support had not translated into adoption. The question went beyond individual onboarding: within a customer organization, who first saw the need, who decided whether to adopt the product, and who would carry out the change?</p>
 </section>
 <section class="chapter" id="roles">
 <p class="eyebrow">The customer roles</p>
-<h2 tabindex="-1">Three roles shaped the customer’s decision to adopt.</h2>
+<h2 tabindex="-1">Three roles shaped each customer organization’s decision to adopt.</h2>
 <div class="story-cards"><p><strong class="role-name role-1">Frontline operator.</strong> Often a site reliability engineer (SRE) or DevOps practitioner, the operator troubleshoots recurring cloud problems and bears the cost of inefficient workflows.</p>
-<p><strong class="role-name role-2">Cloud admin.</strong> The admin assesses how a change would affect the wider cloud environment. If the organization adopts the product, the admin is responsible for the migration and its operational risks.</p>
+<p><strong class="role-name role-2">Cloud admin.</strong> The admin assesses how a change would affect the wider cloud environment. If the customer organization adopts the product, the admin is responsible for the migration and its operational risks.</p>
 <p><strong class="role-name role-3">Customer CTO or functional leader.</strong> The leader weighs the business value and authorizes adoption. The adoption decision draws on input from the customer’s cloud ops team, which evaluates and implements the change.</p>
 </div>
 <p>These roles describe responsibilities within a customer organization. Job titles vary, and one person may fill several roles. But it matters who holds each responsibility, because someone can experience a problem without having the authority to implement or approve a solution.</p>
@@ -41,7 +41,7 @@
 <p class="eyebrow">The collaboration dynamics</p>
 <h2 tabindex="-1">Adoption depended on how value, evidence, and decisions moved between these roles.</h2>
 <p>I synthesized the research into a model of how a customer organization decides whether to adopt:</p>
-<div class="matrix-story" data-matrix="collaboration"><div class="role-matrix" tabindex="0" role="region" aria-label="Comparison of roles in the customer’s adoption decision"><table><thead><tr><th></th><th scope="col"><span class="role-name role-1">Frontline operator</span></th><th scope="col"><span class="role-name role-2">Cloud admin</span></th><th scope="col"><span class="role-name role-3">Customer CTO or functional leader</span></th></tr></thead><tbody><tr><th scope="row">Benefit and cost</th><td data-cell="v1">Relief from recurring operational problems and troubleshooting work.</td><td data-cell="v2">The effort and risk of migration, weighed against the benefits of changing the existing environment.</td><td data-cell="v3">Business value, including lower operational cost.</td></tr>
+<div class="matrix-story" data-matrix="collaboration"><div class="role-matrix" tabindex="0" role="region" aria-label="Comparison of roles in the organizational adoption decision"><table><thead><tr><th></th><th scope="col"><span class="role-name role-1">Frontline operator</span></th><th scope="col"><span class="role-name role-2">Cloud admin</span></th><th scope="col"><span class="role-name role-3">Customer CTO or functional leader</span></th></tr></thead><tbody><tr><th scope="row">Benefit and cost</th><td data-cell="v1">Relief from recurring operational problems and troubleshooting work.</td><td data-cell="v2">The effort and risk of migration, weighed against the benefits of changing the existing environment.</td><td data-cell="v3">Business value, including lower operational cost.</td></tr>
 <tr><th scope="row">Information handoff</th><td data-cell="c1">Bring a concrete operational problem to the cloud admin’s attention.</td><td data-cell="c2">Assess architectural fit, feasibility, and risk, then translate that assessment into a business case.</td><td data-cell="c3">Weigh the business case using input from the cloud ops team.</td></tr>
 <tr><th scope="row">Participation in the decision</th><td data-cell="a1">Raise the need for change, even without authority to implement it.</td><td data-cell="a2">Proceed with implementation or raise concerns that could stop adoption.</td><td data-cell="a3">Approve or decline adoption.</td></tr>
 </tbody></table></div></div>
@@ -50,19 +50,19 @@
 </section>
 <section class="chapter" id="research">
 <p class="eyebrow">Research roadmap</p>
-<h2 tabindex="-1">I sequenced the research to connect individual need with the customer’s adoption decision.</h2>
+<h2 tabindex="-1">I sequenced the research to connect individual need with the organizational adoption decision.</h2>
 <div class="matrix-story" data-matrix="research"></div>
 <p><strong>Existing signals.</strong> Usability studies showed that cloud admins hesitated even when their CTOs were interested.</p>
 <p><strong>Locate the need.</strong> Did the people responsible for implementation also need the product most? I designed a survey across roles to find out. Interest was strongest among people who frequently faced a particular operational problem. Frontline operators faced it more often than cloud admins did.</p>
-<p><strong>Understand how that need becomes a decision.</strong> I then investigated how frontline interest could lead a customer organization to adopt the product. The leaders we interviewed had evaluated a similar product from a competitor. The interviews helped us reconstruct why organizations adopted or declined the competing product. We also learned how their cloud admins assessed fit, migration effort, and risk.</p>
+<p><strong>Understand how that need becomes a decision.</strong> I then investigated how frontline interest could lead a customer organization to adopt the product. The leaders we interviewed had evaluated a similar product from a competitor. The interviews helped us reconstruct why customer organizations adopted or declined the competing product. We also learned how their cloud admins assessed fit, migration effort, and risk.</p>
 <p><strong>Connect the evidence to product opportunities.</strong> Together, the studies showed where demand could arise and what it would take for a customer organization to act on it. I brought the findings together in the table, mapping the relationships among customer roles. This framework gave our product team a way to spot gaps in discovery, internal handoff, and technical evaluation.</p>
 </section>
 <section class="chapter" id="impact">
 <p class="eyebrow">Product impact</p>
-<h2 tabindex="-1">The findings connected Design, Engineering, and PM around the customer’s adoption decision.</h2>
+<h2 tabindex="-1">The findings connected Design, Engineering, and PM around the organizational adoption decision.</h2>
 <div class="matrix-story" data-matrix="impact"></div>
 <p data-matrix-caption>Our UX designers began helping frontline operators involve their cloud admins. They started with a way for operators to invite an admin. They also explored how operators could share the problem and its context, so the admin could judge what needed evaluation.</p>
-<p data-matrix-caption>PM’s sandbox proposal gained a clearer purpose. PM had already proposed a sandbox, an environment where customers could try the solution before committing to migration. The research supported using it to help cloud admins evaluate fit and reduce uncertainty about migration risk.</p>
+<p data-matrix-caption>PM’s sandbox proposal gained a clearer purpose. PM had already proposed a sandbox, an environment where customer organizations could try the solution before committing to migration. The research supported using it to help cloud admins evaluate fit and reduce uncertainty about migration risk.</p>
 <p data-matrix-caption>Only cloud admins could see our product page. The findings prompted our product team to discuss showing the page to frontline operators. Even though operators lacked permission to enable the product, they could bring a relevant solution to their cloud admin’s attention.</p>
 <div class="case-note"><strong class="note-tag">What changed</strong><p>The adoption strategy connected UX design, product management, and a go-to-market question. Frontline operators needed a way to discover the product and bring a specific need to their cloud admin. The admin then needed a way to evaluate the product before the customer organization committed to migration.</p></div>
 </section>
@@ -78,7 +78,7 @@
 </section>
 <nav aria-label="Story navigation" class="reader-actions"><a class="back" hidden>Back</a><a class="next" href="index.html#work">All cases</a></nav>
 </article></main>
-<script src="assets/reviewed-cases.js?v=6c0e631d73"></script>
+<script src="assets/reviewed-cases.js?v=1c08ad3eb3"></script>
 <script src="assets/reviewed-story.js?v=d41550154b"></script>
-<script src="assets/adoption-matrix.js?v=b73e5e5d73"></script>
+<script src="assets/adoption-matrix.js?v=4ae0c9c2c2"></script>
 </body></html>

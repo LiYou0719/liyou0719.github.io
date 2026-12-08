@@ -51,7 +51,18 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
 #rotation svg,#intro-pause svg{width:18px;height:18px;fill:currentColor}#rotation:hover,#intro-pause:hover{background:var(--surface-soft)}
 #arrival .intro-controls,#arrival .intro-controls :is(span,button){font:400 12px/1.4 var(--font-body)!important;color:var(--muted);letter-spacing:0!important}.intro-controls #intro-progress{font-variant-numeric:tabular-nums}.intro-controls .intro-auto-label{max-width:none}
 #radar-guide{box-sizing:border-box;width:min(640px,calc(100vw - 32px));max-height:calc(100svh - 40px);overflow:auto;border:1px solid var(--rule);border-radius:12px;padding:36px;background:var(--surface);color:var(--ink);font:400 15px/1.65 var(--font-body)}
-#radar-guide::backdrop{background:#172b2180;backdrop-filter:blur(3px)}#radar-guide h2{font:400 34px/1.15 var(--font-display);padding-right:28px;margin:0 0 24px}#radar-guide p,#radar-guide dd{color:var(--muted)}#radar-guide dl{margin:20px 0 0}#radar-guide dt{font-weight:600;border-top:1px solid var(--rule);padding-top:14px;margin-top:14px}#radar-guide dd{margin:4px 0 0}#close-radar-guide{position:absolute;right:12px;top:12px;width:44px;height:44px;background:none;border:0;font:24px var(--font-body);color:var(--muted)}
+#radar-guide::backdrop,
+.profile-dialog::backdrop {
+  position: fixed;
+  inset: 0;
+  /* Cover the area revealed when mobile browser controls retract. */
+  bottom: min(0px, calc(100svh - 100lvh - env(safe-area-inset-bottom, 0px)));
+  background: #172b2180;
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+html:has(:is(#radar-guide, .profile-dialog)[open]) { overflow: hidden; }
+.radar-dialog-body { overscroll-behavior: contain; }#radar-guide h2{font:400 34px/1.15 var(--font-display);padding-right:28px;margin:0 0 24px}#radar-guide p,#radar-guide dd{color:var(--muted)}#radar-guide dl{margin:20px 0 0}#radar-guide dt{font-weight:600;border-top:1px solid var(--rule);padding-top:14px;margin-top:14px}#radar-guide dd{margin:4px 0 0}#close-radar-guide{position:absolute;right:12px;top:12px;width:44px;height:44px;background:none;border:0;font:24px var(--font-body);color:var(--muted)}
 @media(max-width:760px){#featured{min-height:430px;padding-bottom:0}.featured-copy h2{font-size:32px}.featured-copy .lead{font-size:15px}.explorer .controls{justify-content:flex-start;margin-bottom:20px}.explorer{padding-bottom:24px}#radar-guide{padding:28px 22px}#radar-guide h2{font-size:30px}}
 
 /* Homepage controls and precise alignment. */

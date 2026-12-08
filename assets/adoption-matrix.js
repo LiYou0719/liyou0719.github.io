@@ -30,7 +30,7 @@ for (const story of document.querySelectorAll('[data-matrix]')) {
   controls.setAttribute('aria-label', chapter.querySelector('.eyebrow').textContent);
   const hint = document.createElement('span');
   hint.className = 'lens-label';
-  hint.textContent = 'Select a perspective to highlight related cells';
+  hint.textContent = 'Choose a perspective';
   story.prepend(hint, controls);
   const roles = Array.from(matrix.querySelectorAll('thead th')).slice(1);
   matrix.querySelectorAll('tbody tr').forEach(row => {

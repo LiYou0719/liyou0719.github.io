@@ -4,8 +4,8 @@
 <title>Convincing a Distinguished Engineer to act on a launch risk · Guanjie Li</title>
 <meta name="description" content="Two designs had reached beta, but adoption remained low. I paired diagrams of customer cloud environments with my research partner’s quantitative findings. The evidence helped a Distinguished Engineer assess a compatibility risk before launch. Leadership postponed release and invested in a more flexible architecture.">
 <link rel="stylesheet" href="assets/portfolio.css?v=4a7aa420ca">
-<link rel="stylesheet" href="assets/case-navigation.css?v=df2bf6d05c">
-<link rel="stylesheet" href="assets/design-system.css?v=2e576c7528">
+<link rel="stylesheet" href="assets/case-navigation.css?v=13c2338250">
+<link rel="stylesheet" href="assets/design-system.css?v=c18c871e83">
 <link rel="stylesheet" href="assets/reviewed-story.css?v=9f3f7a7622">
 <link rel="stylesheet" href="assets/story-visuals.css?v=7daddf36d5">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap">
@@ -32,8 +32,8 @@
 <h2 tabindex="-1">Comparing the adoption funnels made the launch options easier to evaluate.</h2>
 <p>My quantitative research partner identified where users dropped off in each design. The patterns were complex, and the trade-off between designs was hard to see in the numbers alone. As we reviewed the results together, I framed the choice around two questions: How easy was it to find the product? How intuitive was onboarding? I visualized both funnels so our product team could see the trade-off at a glance.</p>
 <table class="story-table"><thead><tr><th scope="col">Design</th><th scope="col">What worked better</th><th scope="col">Where users dropped off</th></tr></thead><tbody><tr><th scope="row">Solution A</th><td>The entry point was easier to find.</td><td>Onboarding was less intuitive.</td></tr><tr><th scope="row">Solution B</th><td>Once users found the product, onboarding was more intuitive.</td><td>The entry point was harder to find.</td></tr></tbody></table>
-<p>Solution B looked promising if we could make the entry point easier to find. But Solution B worked as designed only if the customer’s cloud architecture had a particular feature. Our engineers assumed that feature was common. They expected only a few customers to need tailored workarounds, and they considered that manageable.</p>
-<p>Before our product team could commit to Solution B, two questions remained. How many customers would need a workaround? What would it take to support them?</p>
+<p>Solution B looked promising if we could make the entry point easier to find. But Solution B worked as designed only for customer organizations with a particular feature in their cloud architecture. Our engineers assumed that feature was common. They expected only a few customers to need tailored workarounds, and they considered that manageable.</p>
+<p>Before our product team could commit to Solution B, two questions remained. How many customer organizations would need a workaround? What would it take to support them?</p>
 </section>
 <section class="chapter" id="compatibility">
 <p class="eyebrow">Test the assumptions</p>
@@ -41,18 +41,18 @@
 <p>My research partner planned to estimate how often the required feature was missing from customers’ cloud environments. It was unclear how much detail the available data would reveal about those environments.</p>
 <p>I offered to gather examples of customer architectures, so Engineering could assess the range of workarounds needed. Even a high-level estimate, paired with concrete examples, would help Engineering judge the scale of the problem and the work involved.</p>
 <p>I reached out to sales engineers to collect examples from a range of customer cloud environments. Based on these examples, I drew simplified diagrams showing what mattered for compatibility with Solution B.</p>
-<div class="story-cards"><section><strong>My qualitative investigation</strong><p>Cloud architectures varied across customers of different sizes and industries. Different sources of incompatibility called for different workarounds.</p></section><section><strong>My partner’s quantitative analysis</strong><p>A substantial share of customers lacked the architectural feature that Solution B required.</p></section></div>
-<p>The two studies showed that a substantial share of customers would need workarounds. Those workarounds would vary by environment and create more work than Engineering could sustain.</p>
+<div class="story-cards"><section><strong>My qualitative investigation</strong><p>Cloud architectures varied across customer organizations of different sizes and industries. Different sources of incompatibility called for different workarounds.</p></section><section><strong>My partner’s quantitative analysis</strong><p>A substantial share of customer organizations lacked the architectural feature that Solution B required.</p></section></div>
+<p>The two studies showed that a substantial share of customer organizations would need workarounds. Those workarounds would vary by environment and create more work than Engineering could sustain.</p>
 </section>
 <section class="chapter" id="decision">
 <p class="eyebrow">Revisit the launch decision</p>
 <h2 tabindex="-1">Leadership postponed launch and invested in a more flexible architecture.</h2>
 <p>Making Solution B easier to find would not be enough to justify launch: customers would still face compatibility problems once they reached the product.</p>
-<p>The findings and diagrams prompted a Distinguished Engineer to connect the compatibility risks with concerns clients had already raised.</p>
+<p>The findings and diagrams prompted a Distinguished Engineer to connect the compatibility risks with concerns customer organizations had already raised.</p>
 <div class="case-note"><strong class="note-tag">What changed</strong><p>Leaders in Engineering and Product agreed to postpone launch. They committed to a new architecture that would support a wider range of customer environments. Engineering used my diagrams to guide the redesign.</p></div>
 </section>
 <nav aria-label="Story navigation" class="reader-actions"><a class="back" hidden>Back</a><a class="next" href="index.html#work">All cases</a></nav>
 </article></main>
-<script src="assets/reviewed-cases.js?v=6c0e631d73"></script>
+<script src="assets/reviewed-cases.js?v=1c08ad3eb3"></script>
 <script src="assets/reviewed-story.js?v=d41550154b"></script>
 </body></html>

@@ -1,11 +1,11 @@
 const portfolioCases = [
   {
     "id": "adoption",
-    "radarGuide": "The chart shows what I think this case demonstrates best across five dimensions. Emphasis increases from the inner ring (1) to the outer ring (4). A 1 means limited emphasis. A 4 means the dimension is central to the case and supported by concrete evidence. The scores do not measure ability.",
+    "radarGuide": "The chart shows what I think this case demonstrates best across five dimensions. Emphasis increases from the inner ring (1) to the outer ring (4). 1 means limited emphasis. 4 means the dimension is central to the case and supported by concrete evidence. The scores do not measure ability.",
     "href": "case-adoption.html",
     "tag": "Google Cloud Platform · Adoption diagnostics",
     "title": "Diagnosing stalled adoption after repeated fixes fell short",
-    "summary": "Our product was designed to support LLM-assisted cloud operations. Our customers’ CTOs saw the value, but adoption required a change to the existing cloud setup. Why were customers’ cloud ops teams reluctant to make that change, even after we improved onboarding several times?",
+    "summary": "Our product was designed to support LLM-assisted cloud operations. CTOs at our customer organizations saw the value, but adoption required a change to the existing cloud setup. Why were customers’ cloud ops teams reluctant to make that change, even after we improved onboarding several times?",
     "scores": [
       3,
       4,
@@ -63,7 +63,7 @@ const portfolioCases = [
   },
   {
     "id": "ia",
-    "radarGuide": "The chart shows what I think this case demonstrates best across five dimensions. Emphasis increases from the inner ring (1) to the outer ring (4). A 1 means limited emphasis. A 4 means the dimension is central to the case and supported by concrete evidence. The scores do not measure ability.",
+    "radarGuide": "The chart shows what I think this case demonstrates best across five dimensions. Emphasis increases from the inner ring (1) to the outer ring (4). 1 means limited emphasis. 4 means the dimension is central to the case and supported by concrete evidence. The scores do not measure ability.",
     "href": "case-ia.html",
     "tag": "Meta Platforms · Settings Information Architecture",
     "title": "Shipping the redesign with the strongest expected return",
@@ -125,7 +125,7 @@ const portfolioCases = [
   },
   {
     "id": "architecture",
-    "radarGuide": "The chart shows what I think this case demonstrates best across five dimensions. Emphasis increases from the inner ring (1) to the outer ring (4). A 1 means limited emphasis. A 4 means the dimension is central to the case and supported by concrete evidence. The scores do not measure ability.",
+    "radarGuide": "The chart shows what I think this case demonstrates best across five dimensions. Emphasis increases from the inner ring (1) to the outer ring (4). 1 means limited emphasis. 4 means the dimension is central to the case and supported by concrete evidence. The scores do not measure ability.",
     "href": "case-architecture.html",
     "tag": "Google Cloud Platform · Architecture compatibility",
     "title": "Convincing a Distinguished Engineer to act on a launch risk",
@@ -141,7 +141,7 @@ const portfolioCases = [
       {
         "axis": "Technical domain depth",
         "score": 4,
-        "copy": "I investigated why Solution B was incompatible with some customers’ cloud environments. I also examined why the dworkarounds would place an unsustainable burden on Engineering.",
+        "copy": "I investigated why Solution B was incompatible with some customers’ cloud environments. I also examined why the workarounds would place an unsustainable burden on Engineering.",
         "sections": [
           "compatibility"
         ]
@@ -149,7 +149,7 @@ const portfolioCases = [
       {
         "axis": "Systems and ecosystem breadth",
         "score": 3,
-        "copy": "I examined cloud environments across organizations of different sizes and industries.",
+        "copy": "I examined cloud environments across customer organizations of different sizes and industries.",
         "sections": [
           "compatibility"
         ]
@@ -165,7 +165,7 @@ const portfolioCases = [
       {
         "axis": "UXR roadmapping and triangulation",
         "score": 3,
-        "copy": "My partner set out to estimate how many customers would need workarounds. In parallel, I gathered examples to show what those workarounds would involve. Together, the two studies helped Engineering assess both the scale of the problem and the effort required.",
+        "copy": "My partner set out to estimate how many customer organizations would need workarounds. In parallel, I gathered examples to show what those workarounds would involve. Together, the two studies helped Engineering assess both the scale of the problem and the effort required.",
         "sections": [
           "compatibility"
         ]
@@ -187,7 +187,7 @@ const portfolioCases = [
   },
   {
     "id": "notice",
-    "radarGuide": "The chart shows what I think this case demonstrates best across five dimensions. Emphasis increases from the inner ring (1) to the outer ring (4). A 1 means limited emphasis. A 4 means the dimension is central to the case and supported by concrete evidence. The scores do not measure ability.",
+    "radarGuide": "The chart shows what I think this case demonstrates best across five dimensions. Emphasis increases from the inner ring (1) to the outer ring (4). 1 means limited emphasis. 4 means the dimension is central to the case and supported by concrete evidence. The scores do not measure ability.",
     "href": "case-user-notice.html",
     "tag": "Consumer product · Research under a deadline",
     "title": "Securing leadership’s approval for a time-sensitive launch",
@@ -249,7 +249,7 @@ const portfolioCases = [
   },
   {
     "id": "ai-pulse-survey",
-    "radarGuide": "The chart shows what I think this case demonstrates best across five dimensions. Emphasis increases from the inner ring (1) to the outer ring (4). A 1 means limited emphasis. A 4 means the dimension is central to the case and supported by concrete evidence. The scores do not measure ability.",
+    "radarGuide": "The chart shows what I think this case demonstrates best across five dimensions. Emphasis increases from the inner ring (1) to the outer ring (4). 1 means limited emphasis. 4 means the dimension is central to the case and supported by concrete evidence. The scores do not measure ability.",
     "href": "case-ai-pulse-survey.html",
     "tag": "Thomson Reuters · AI product strategy",
     "title": "Grounding longer-term AI strategy in a 3-minute survey",
@@ -310,7 +310,7 @@ const portfolioCases = [
   },
   {
     "id": "algorithm",
-    "radarGuide": "The chart shows what I think this case demonstrates best across five dimensions. Emphasis increases from the inner ring (1) to the outer ring (4). A 1 means limited emphasis. A 4 means the dimension is central to the case and supported by concrete evidence. The scores do not measure ability.",
+    "radarGuide": "The chart shows what I think this case demonstrates best across five dimensions. Emphasis increases from the inner ring (1) to the outer ring (4). 1 means limited emphasis. 4 means the dimension is central to the case and supported by concrete evidence. The scores do not measure ability.",
     "href": "case-algorithm.html",
     "tag": "Meta Platforms · Algorithm behavior and user control",
     "title": "Stepping in to guide algorithm development with user feedback",
