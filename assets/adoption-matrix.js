@@ -52,7 +52,7 @@ for (const story of document.querySelectorAll('[data-matrix]')) {
   if (key === 'collaboration') {
     const explanations = [
       'Frontline operators saw relief from recurring problems. CTOs saw business value.',
-      'The cloud admin translates frontline need into an assessment of fit, feasibility, and risk for the business case.',
+      'When a frontline operator brings a solution to the cloud admin, the admin assesses its fit, feasibility, and risk. That assessment informs the business case for adoption.',
       'Customer CTO support alone did not resolve the cloud admin’s concerns about migration.'
     ];
     passages = explanations.map(text => {
@@ -61,7 +61,9 @@ for (const story of document.querySelectorAll('[data-matrix]')) {
       return p;
     });
   } else {
-    passages = Array.from(chapter.querySelectorAll(':scope > p')).filter(p => p.firstElementChild?.tagName === 'STRONG').slice(0, views.length);
+    passages = key === 'impact'
+      ? Array.from(chapter.querySelectorAll(':scope > p[data-matrix-caption]'))
+      : Array.from(chapter.querySelectorAll(':scope > p')).filter(p => p.firstElementChild?.tagName === 'STRONG').slice(0, views.length);
   }
   caption.append(...passages);
   const small = matchMedia('(max-width:675px)');

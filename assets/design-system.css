@@ -4,7 +4,7 @@
 body.arriving .portfolio-header{visibility:hidden}#arrival .arrival-brand{display:none!important}
 #replay.quiet{display:grid;place-items:center;width:44px;height:44px;min-width:44px;padding:10px;border:0;background:transparent;color:var(--muted);border-radius:50%}#replay svg{width:20px;height:20px}#replay:hover{background:var(--surface-soft)}
 button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #436b4c;outline-offset:4px}
-#intro-detail{border-top:1px solid var(--rule)!important;overflow:hidden;padding-top:18px;opacity:1!important;transform:none!important;filter:none!important;min-height:150px}#arrival[data-step='1'] #intro-detail,#arrival[data-step='2'] #intro-detail,#arrival[data-step='3'] #intro-detail,#arrival[data-step='9'] #intro-detail{visibility:hidden}#intro-detail .trait-copy{margin:0;font:400 16px/1.65 var(--font-body);color:var(--muted)}
+#intro-detail{border-top:1px solid var(--rule)!important;overflow:hidden;padding-top:18px;opacity:1!important;transform:none!important;filter:none!important;min-height:150px}#arrival[data-step='1'] #intro-detail,#arrival[data-step='2'] #intro-detail,#arrival[data-step='8'] #intro-detail{visibility:hidden}#intro-detail .trait-copy{margin:0;font:400 16px/1.65 var(--font-body);color:var(--muted)}
 #arrival .intro-dot{transform-box:fill-box;transform-origin:center}.intro-label{fill:var(--muted)}
 /* Inverse surfaces always carry their own text roles; page-level copy rules cannot darken them. */
 :is(#scene-content,#decision-content) :is(.step.current,.model,.d-panel,.d-outcome,.hub .central,.path-cards button,.story-map>div,.consent-outcomes){color:var(--on-dark);border-radius:var(--radius)}
@@ -260,3 +260,25 @@ body :is(.portfolio-header,.site-header__inner) nav a {display:flex;align-items:
 }
 @media(min-width:761px){#work {touch-action:auto}}
 @media(max-width:760px){#work .case-step{border-radius:50%;-webkit-tap-highlight-color:transparent}#work .case-step:active{background:#e5eee8}}
+
+:is(#radar-guide, .profile-dialog)[open] {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+}
+.radar-dialog-heading {
+  position: relative;
+  flex: none;
+  padding: 22px 20px 12px;
+}
+.radar-dialog-heading :is(#profile-heading, #radar-guide-title) {
+  margin: 0;
+  padding-right: 52px;
+}
+.radar-dialog-body {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 20px 22px;
+}

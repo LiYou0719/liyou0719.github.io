@@ -95,10 +95,10 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const greeting=overlay.querySelector('.arrival-greeting');overlay.prepend(greeting);
 const order=[1,0,4,3,2],dots=[],halos=[],names=[],edges=[],spokes=[],rings=[];
 const copy = [
-  "I trace needs across user groups, products, and systems to spot gaps that are easy to miss from a single product team’s perspective.",
+  "I trace needs across user groups, products, and systems. That helps me spot gaps a single product team might miss.",
   "Complex domains make me curious. I like tinkering until I understand the mechanisms and constraints behind what users experience.",
-  "My HCI and Data Science training helps me adapt methods to the question, sometimes finding new signals in existing data.",
-  "I connect findings from new and past studies with product metrics to assess whether the product is on track and where research matters most.",
+  "My training in HCI and Data Science helps me adapt my methods to the question. Sometimes that means finding new signals in existing data.",
+  "I connect findings from new and past studies with product metrics. That helps me assess whether the product is on track and where research matters most.",
   "I start with the decisions my stakeholders own and the constraints they face. I use research to clarify which paths are worth pursuing."
 ];
 for(let l=1;l<4;l++){const r=el('polygon',{points:labels.map((_,i)=>pt(i,l*35).join(',')).join(' '),class:'intro-ring',fill:'none',stroke:'#c1cbb8'});map.append(r);rings.push(r)}
@@ -107,7 +107,7 @@ labels.forEach((lines,i)=>{const a=pt(i,140),q=labelPositions[i];const spoke=el(
 const spark=el('circle',{cx:270,cy:225,r:5,fill:'#b3ca8b',class:'intro-spark'});map.append(spark);
 let step=1,tasks=[],animations=[],introPaused=false,clock=0,lastFrame=0,ending=false;
 const readingTime = text => 1600 + text.split(/\s+/).length * 300;
-const durations = [1350, 4400, 120, ...copy.map(readingTime), 2700];
+const durations = [1350, 4400, ...copy.map(readingTime), 2700];
 const later=(fn,ms)=>tasks.push({fn,at:clock+(reduced.matches?0:ms)});
 function cancel(){tasks=[];animations.forEach(a=>a.cancel());animations=[]}
 function animate(node,frames,options){const a=node.animate(frames,{...options,duration:reduced.matches?0:options.duration,fill:options.fill ?? 'forwards'});animations.push(a);if(introPaused)a.pause();return a}
@@ -125,19 +125,19 @@ function tick(now){const delta=lastFrame?Math.min(now-lastFrame,100):0;lastFrame
  if(introRunning&&!introPaused&&!document.hidden){clock+=delta;const ready=tasks.filter(t=>t.at<=clock);tasks=tasks.filter(t=>t.at>clock);ready.forEach(t=>t.fn())}
  requestAnimationFrame(tick)
 }requestAnimationFrame(tick);
-function show(n){cancel();step=n;overlay.dataset.step=n;document.getElementById('intro-progress').textContent=String(n).padStart(2,'0')+' / 9';later(()=>n===9?handoff():show(n+1),durations[n-1]);
- dots.forEach((d,i)=>d.classList.toggle('lit',n>=9||order.indexOf(i)<=n-4));halos.forEach((d,i)=>d.classList.toggle('lit',n<9&&order.indexOf(i)<=n-4));names.forEach((t,i)=>t.style.opacity=(n>=9||order.indexOf(i)<=n-4)?1:0);rings.forEach(t=>t.style.opacity=0);spark.style.opacity=0;
+function show(n){cancel();step=n;overlay.dataset.step=n;document.getElementById('intro-progress').textContent=String(n).padStart(2,'0')+' / 8';later(()=>n===8?handoff():show(n+1),durations[n-1]);
+ dots.forEach((d,i)=>d.classList.toggle('lit',n>=8||order.indexOf(i)<=n-3));halos.forEach((d,i)=>d.classList.toggle('lit',n<8&&order.indexOf(i)<=n-3));names.forEach((t,i)=>t.style.opacity=(n>=8||order.indexOf(i)<=n-3)?1:0);rings.forEach(t=>t.style.opacity=0);spark.style.opacity=0;
  overlay.querySelector(".intro-copy").scrollTop=0;
- const detail=document.getElementById('intro-detail');detail.innerHTML=n>=4&&n<=8?'<p class="trait-copy">'+copy[n-4]+'</p>':'';
- if(n>=4&&n<=8){
-  const prose=detail.firstElementChild,i=order[n-4];prose.style.opacity=0;
+ const detail=document.getElementById('intro-detail');detail.innerHTML=n>=3&&n<=7?'<p class="trait-copy">'+copy[n-3]+'</p>':'';
+ if(n>=3&&n<=7){
+  const prose=detail.firstElementChild,i=order[n-3];prose.style.opacity=0;
   // Attention moves from the new axis to the reading position, never both at once.
   animate(dots[i],[{opacity:0,transform:'scale(.7)'},{opacity:1,transform:'scale(1.8)',offset:.25},{opacity:.55,transform:'scale(1)',offset:.5},{opacity:1,transform:'scale(1.5)',offset:.75},{opacity:1,transform:'scale(1)'}],{duration:850,easing:'ease-in-out'});
   animate(names[i],[{opacity:0},{opacity:1}],{duration:400,easing:'ease-out'});
   later(()=>animate(prose,[{opacity:0,transform:'translateY(20px)'},{opacity:1,transform:'translateY(0)'}],{duration:550,easing:'cubic-bezier(.22,1,.36,1)'}),450);
   later(()=>animate(prose,[{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(-14px)'}],{duration:260,easing:'ease-in'}),durations[n-1]-420);
  }
- if(n===9){spark.style.opacity=1;const target=pt(1,140),box=map.getBoundingClientRect(),text=document.querySelector('.arrival-statement').getBoundingClientRect(),scale=Math.min(box.width/540,box.height/460),ox=box.left+(box.width-540*scale)/2,oy=box.top+(box.height-460*scale)/2,source=[(text.left+text.width/2-ox)/scale-270,(text.top+text.height/2-oy)/scale-225];animate(spark,[{transform:'translate('+source[0]+'px,'+source[1]+'px)',opacity:0},{transform:'translate('+source[0]+'px,'+source[1]+'px)',opacity:1,offset:.25},{transform:'translate('+(target[0]-270)+'px,'+(target[1]-225)+'px)',opacity:1}],{duration:450,easing:'ease-in-out',fill:'none'});
+ if(n===8){spark.style.opacity=1;const target=pt(1,140),box=map.getBoundingClientRect(),text=document.querySelector('.arrival-statement').getBoundingClientRect(),scale=Math.min(box.width/540,box.height/460),ox=box.left+(box.width-540*scale)/2,oy=box.top+(box.height-460*scale)/2,source=[(text.left+text.width/2-ox)/scale-270,(text.top+text.height/2-oy)/scale-225];animate(spark,[{transform:'translate('+source[0]+'px,'+source[1]+'px)',opacity:0},{transform:'translate('+source[0]+'px,'+source[1]+'px)',opacity:1,offset:.25},{transform:'translate('+(target[0]-270)+'px,'+(target[1]-225)+'px)',opacity:1}],{duration:450,easing:'ease-in-out',fill:'none'});
  later(()=>{spark.style.opacity=0;names[1].style.opacity=1;edges.forEach((edge,k)=>{later(()=>draw(edge,240),k*240);later(()=>names[order[(k+1)%5]].style.opacity=1,(k+1)*240)});later(()=>spokes.forEach(s=>draw(s,400)),1200);rings.forEach((r,k)=>later(()=>{r.style.opacity=1;animate(r,[{transform:'scale(.1)',opacity:0},{transform:'scale(1)',opacity:1}],{duration:400,easing:'ease-out'})},1600+k*100))},450);
  }
 }

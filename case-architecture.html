@@ -1,57 +1,58 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What would convince a Google L9 engineer to reconsider our cloud product’s launch? · Guanjie Li</title>
-<meta name="description" content="Our cloud operations product had reached beta with two designs, but adoption remained low for both. With launch approaching, I needed evidence strong enough for the L9 engineer to weigh an on-time release against a deeper redesign.">
-<link rel="stylesheet" href="assets/portfolio.css">
-<link rel="stylesheet" href="assets/case-navigation.css">
-<link rel="stylesheet" href="assets/design-system.css?v=reading4">
-<link rel="stylesheet" href="assets/reviewed-story.css?v=visual2">
-<link rel="stylesheet" href="assets/story-visuals.css?v=reading4">
+<title>Convincing a Distinguished Engineer to act on a launch risk · Guanjie Li</title>
+<meta name="description" content="Two designs had reached beta, but adoption remained low. I paired diagrams of customer cloud environments with my research partner’s quantitative findings. The evidence helped a Distinguished Engineer assess a compatibility risk before launch. Leadership postponed release and invested in a more flexible architecture.">
+<link rel="stylesheet" href="assets/portfolio.css?v=4a7aa420ca">
+<link rel="stylesheet" href="assets/case-navigation.css?v=df2bf6d05c">
+<link rel="stylesheet" href="assets/design-system.css?v=2e576c7528">
+<link rel="stylesheet" href="assets/reviewed-story.css?v=9f3f7a7622">
+<link rel="stylesheet" href="assets/story-visuals.css?v=7daddf36d5">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap">
 </head><body data-case="architecture">
 <header class="portfolio-header"><a class="portfolio-brand" href="index.html#work">Guanjie Li<span class="portfolio-role">UX research portfolio</span></a><nav aria-label="Personal links"><a href="index.html#work" aria-current="true">Portfolio</a><a href="https://guanjie.li/Thinking-out-louder/">Blog</a><a href="assets/resume.pdf">Resume</a><a href="https://www.linkedin.com/in/guanjie-li-5997b980/">LinkedIn</a></nav></header>
 <main class="case-reader">
-<aside><p class="eyebrow">Google Cloud Platform · Architecture compatibility</p>
+<aside><p class="eyebrow">Google Cloud Platform · Launch readiness</p>
 <details class="chapter-menu" open><summary>On this page <span class="current-chapter"></span></summary><nav aria-label="Case contents">
 <a href="#context">The launch decision</a>
-<a href="#tradeoff">Clarify the trade off</a>
-<a href="#compatibility">Build complementary evidence</a>
-<a href="#decision">Change the launch and redesign requirements</a>
+<a href="#tradeoff">Clarify the trade-off</a>
+<a href="#compatibility">Test the assumptions</a>
+<a href="#decision">Revisit the launch decision</a>
 </nav></details>
 <div class="profile-control"></div></aside>
 <article class="case-body"><section class="chapter" id="context">
-<p class="eyebrow">The launch decision</p>
-<h1 tabindex="-1">Low beta adoption put our cloud product’s launch readiness in question.</h1>
-<p>Our team was developing a cloud operations product that needed to work with customers’ existing cloud environments. Two designs had reached beta, but adoption remained low for both.</p>
-<div class="case-note"><strong class="note-tag">The challenge</strong><p>Keeping the launch date meant choosing a design and addressing its remaining issues. Postponing required evidence of a problem substantial enough to justify a deeper redesign.</p></div>
-<p>My quant research partner and I investigated whether the barriers could be resolved before launch or reflected a more fundamental mismatch between our product and customer environments. Improving onboarding would have limited value if customers still faced compatibility problems.</p>
+<p class="eyebrow">Google Cloud Platform · Architecture compatibility</p>
+<h1 tabindex="-1">Convincing a Distinguished Engineer to act on a launch risk</h1>
+<p>Our product team was developing a cloud operations product. Two designs had reached beta, but adoption remained low for both.</p>
+<div class="case-note"><strong class="note-tag">The challenge</strong><p>To launch on time, our product team had to choose a design and fix its remaining issues. A delay would require evidence of a problem serious enough to justify a deeper redesign.</p></div>
+<p>Leadership suspected that onboarding was only part of the problem. They asked my quantitative research partner and me to find out what else might be holding back adoption. Could our product team address the adoption barriers before launch? Or was there a deeper problem that warranted a delay?</p>
 </section>
 <section class="chapter" id="tradeoff">
-<p class="eyebrow">Clarify the trade off</p>
+<p class="eyebrow">Clarify the trade-off</p>
 <h2 tabindex="-1">Comparing the adoption funnels made the launch options easier to evaluate.</h2>
-<p>My quant research partner identified where the designs lost users. After reviewing the findings together, I framed the comparison around discoverability and onboarding intuitiveness and visualized the funnels to help the product team evaluate the trade-off:</p>
-<table class="story-table"><thead><tr><th scope="col">Design</th><th scope="col">What worked better</th><th scope="col">Where users dropped off</th></tr></thead><tbody><tr><th scope="row">Solution A</th><td>The entry point was easier to find.</td><td>Onboarding was less intuitive.</td></tr><tr><th scope="row">Solution B</th><td>Onboarding was more intuitive once reached.</td><td>The entry point was harder to find.</td></tr></tbody></table>
-<p>Solution B appeared promising if we could improve discovery. But it was built around a customer cloud architecture our engineers expected to be common. Other environments would need workarounds and were treated as exceptions.</p>
-<p>Before treating discovery as the remaining fix, we needed to establish how well that architectural assumption matched real customers.</p>
+<p>My quantitative research partner identified where users dropped off in each design. The patterns were complex, and the trade-off between designs was hard to see in the numbers alone. As we reviewed the results together, I framed the choice around two questions: How easy was it to find the product? How intuitive was onboarding? I visualized both funnels so our product team could see the trade-off at a glance.</p>
+<table class="story-table"><thead><tr><th scope="col">Design</th><th scope="col">What worked better</th><th scope="col">Where users dropped off</th></tr></thead><tbody><tr><th scope="row">Solution A</th><td>The entry point was easier to find.</td><td>Onboarding was less intuitive.</td></tr><tr><th scope="row">Solution B</th><td>Once users found the product, onboarding was more intuitive.</td><td>The entry point was harder to find.</td></tr></tbody></table>
+<p>Solution B looked promising if we could make the entry point easier to find. But Solution B worked as designed only if the customer’s cloud architecture had a particular feature. Our engineers assumed that feature was common. They expected only a few customers to need tailored workarounds, and they considered that manageable.</p>
+<p>Before our product team could commit to Solution B, two questions remained. How many customers would need a workaround? What would it take to support them?</p>
 </section>
 <section class="chapter" id="compatibility">
-<p class="eyebrow">Build complementary evidence</p>
-<h2 tabindex="-1">Customer environment diagrams helped explain the compatibility risks behind the quantitative patterns.</h2>
-<p>My research partner and I planned the qualitative and quantitative studies to form a connected explanation of the adoption problem. The deadline required parallel studies, so I had to choose contextual evidence before the quantitative results were known. It needed to help Engineering interpret the eventual patterns without depending on a particular result.</p>
-<p>I reached out to customer-facing technical colleagues whose work spanned multiple client environments. Their knowledge let me gather varied customer examples within the deadline. I translated those accounts into architecture diagrams so Engineering could examine the sources of incompatibility and interpret the quantitative findings.</p>
-<div class="story-cards"><section><strong>My qualitative investigation</strong><p>Customers across sizes and industries had varied architectures, with different sources of incompatibility requiring different workarounds.</p></section><section><strong>My partner’s quantitative analysis</strong><p>A substantial share of customers did not fit the architecture assumed by Solution B.</p></section></div>
-<p>Together, the findings showed that incompatible environments could not be treated as isolated exceptions. Supporting Solution B would require varied workarounds across a substantial customer population, creating an unsustainable engineering workload.</p>
+<p class="eyebrow">Test the assumptions</p>
+<h2 tabindex="-1">Two studies challenged the assumption that workarounds would be rare.</h2>
+<p>My research partner planned to estimate how often the required feature was missing from customers’ cloud environments. It was unclear how much detail the available data would reveal about those environments.</p>
+<p>I offered to gather examples of customer architectures, so Engineering could assess the range of workarounds needed. Even a high-level estimate, paired with concrete examples, would help Engineering judge the scale of the problem and the work involved.</p>
+<p>I reached out to sales engineers to collect examples from a range of customer cloud environments. Based on these examples, I drew simplified diagrams showing what mattered for compatibility with Solution B.</p>
+<div class="story-cards"><section><strong>My qualitative investigation</strong><p>Cloud architectures varied across customers of different sizes and industries. Different sources of incompatibility called for different workarounds.</p></section><section><strong>My partner’s quantitative analysis</strong><p>A substantial share of customers lacked the architectural feature that Solution B required.</p></section></div>
+<p>The two studies showed that a substantial share of customers would need workarounds. Those workarounds would vary by environment and create more work than Engineering could sustain.</p>
 </section>
 <section class="chapter" id="decision">
-<p class="eyebrow">Change the launch and redesign requirements</p>
-<h2 tabindex="-1">Engineering and Product leadership postponed launch and invested in a more flexible architecture.</h2>
-<p>The findings established why improving Solution B’s entry point was insufficient grounds for launch: customers would still face compatibility problems once they reached the product.</p>
-<p>The combined evidence and diagrams prompted a Google L9 engineer to connect the compatibility risks with related concerns raised by clients.</p>
-<div class="case-note"><strong class="note-tag">What changed</strong><p>Engineering and Product leadership agreed to postpone launch and develop an architecture that could accommodate more varied customer environments. The customer environment diagrams also became a direct input to Engineering’s redesign work, carrying the evidence into development of the next solution.</p></div>
+<p class="eyebrow">Revisit the launch decision</p>
+<h2 tabindex="-1">Leadership postponed launch and invested in a more flexible architecture.</h2>
+<p>Making Solution B easier to find would not be enough to justify launch: customers would still face compatibility problems once they reached the product.</p>
+<p>The findings and diagrams prompted a Distinguished Engineer to connect the compatibility risks with concerns clients had already raised.</p>
+<div class="case-note"><strong class="note-tag">What changed</strong><p>Leaders in Engineering and Product agreed to postpone launch. They committed to a new architecture that would support a wider range of customer environments. Engineering used my diagrams to guide the redesign.</p></div>
 </section>
 <nav aria-label="Story navigation" class="reader-actions"><a class="back" hidden>Back</a><a class="next" href="index.html#work">All cases</a></nav>
 </article></main>
-<script src="assets/reviewed-cases.js"></script>
-<script src="assets/reviewed-story.js?v=reading4"></script>
+<script src="assets/reviewed-cases.js?v=2906c47957"></script>
+<script src="assets/reviewed-story.js?v=d41550154b"></script>
 </body></html>
