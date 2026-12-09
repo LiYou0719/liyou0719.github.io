@@ -63,7 +63,7 @@ for (const story of document.querySelectorAll('[data-matrix]')) {
   } else {
     passages = key === 'impact'
       ? Array.from(chapter.querySelectorAll(':scope > p[data-matrix-caption]'))
-      : Array.from(chapter.querySelectorAll(':scope > p')).filter(p => p.firstElementChild?.tagName === 'STRONG').slice(0, views.length);
+      : Array.from(chapter.querySelectorAll(':scope > p[data-matrix-caption]'));
   }
   caption.append(...passages);
   const small = matchMedia('(max-width:675px)');

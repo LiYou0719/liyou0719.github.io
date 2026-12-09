@@ -16,9 +16,9 @@ const dialog = document.createElement('dialog');
 dialog.className = 'profile-dialog';
 dialog.setAttribute('aria-labelledby', 'profile-heading');
 dialog.innerHTML = `<div class="radar-dialog-heading"><button class="profile-close dialog-close" type="button" aria-label="Close case profile">×</button><h2 id="profile-heading">What this case demonstrates</h2></div><div class="radar-dialog-body"><p></p>
-  <div class="profile-columns"><div class="radar-mount"></div><ol class="profile-evidence"></ol></div></div>`;
+  <div class="profile-columns"><div class="radar-mount"></div><ol class="profile-evidence" id="profile-details"></ol></div></div>`;
 dialog.querySelector('p').textContent = current.radarGuide || guide;
-dialog.querySelector('.radar-mount').append(radar());
+dialog.querySelector('.radar-mount').prepend(radar());
 dialog.querySelector('.profile-close').onclick = () => dialog.close();
 for (const item of current.evidence) {
   const row = document.createElement('li');

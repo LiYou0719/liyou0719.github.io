@@ -5,9 +5,9 @@
 <meta name="description" content="The CTOs of our customer organizations saw the value of LLM-assisted cloud operations. Their cloud ops teams would have to migrate. I traced how a need moved from frontline operators to cloud admins and decision makers. That showed our product team where adoption stalled.">
 <link rel="stylesheet" href="assets/portfolio.css?v=4a7aa420ca">
 <link rel="stylesheet" href="assets/case-navigation.css?v=13c2338250">
-<link rel="stylesheet" href="assets/design-system.css?v=c18c871e83">
+<link rel="stylesheet" href="assets/design-system.css?v=09b92feac2">
 <link rel="stylesheet" href="assets/reviewed-story.css?v=9f3f7a7622">
-<link rel="stylesheet" href="assets/story-visuals.css?v=7daddf36d5">
+<link rel="stylesheet" href="assets/story-visuals.css?v=4af5e0d6ca">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap">
 <style>main h1, #featured h2{text-wrap:balance}</style></head><body data-case="adoption">
 <header class="portfolio-header"><a class="portfolio-brand" href="index.html#work">Guanjie Li<span class="portfolio-role">UX research portfolio</span></a><nav aria-label="Personal links"><a href="index.html#work" aria-current="true">Portfolio</a><a href="https://guanjie.li/Thinking-out-louder/">Blog</a><a href="assets/resume.pdf">Resume</a><a href="https://www.linkedin.com/in/guanjie-li-5997b980/">LinkedIn</a></nav></header>
@@ -25,14 +25,14 @@
 <article class="case-body"><section class="chapter" id="challenge">
 <p class="eyebrow">Google Cloud Platform · Adoption diagnostics</p>
 <h1 tabindex="-1">Diagnosing stalled adoption after repeated fixes fell short</h1>
-<div class="case-note"><strong class="note-tag">The challenge</strong><p>Our product team was developing a solution for LLM-assisted cloud operations. CTOs at our customer organizations saw the value. Using the product required each customer’s cloud ops team to migrate to a different cloud structure. Even after we made onboarding easier, few customers migrated.</p></div>
-<p>I owned the research roadmap for understanding why CTO support had not translated into adoption. The question went beyond individual onboarding: within a customer organization, who first saw the need, who decided whether to adopt the product, and who would carry out the change?</p>
+<div class="case-note"><strong class="note-tag">The challenge</strong><p>Our product team was developing a solution for LLM-assisted cloud operations. Our customers’ CTOs saw the value, yet using our product required each customer’s cloud ops team to migrate to a different cloud architecture. Even after we made onboarding easier, few customers migrated.</p></div>
+<p>I owned the research roadmap for understanding why CTO support had not translated into adoption. The question went beyond onboarding an individual user: within a customer organization, who first saw the need, who decided whether to adopt our product, and who would carry out the change?</p>
 </section>
 <section class="chapter" id="roles">
 <p class="eyebrow">The customer roles</p>
 <h2 tabindex="-1">Three roles shaped each customer organization’s decision to adopt.</h2>
 <div class="story-cards"><p><strong class="role-name role-1">Frontline operator.</strong> Often a site reliability engineer (SRE) or DevOps practitioner, the operator troubleshoots recurring cloud problems and bears the cost of inefficient workflows.</p>
-<p><strong class="role-name role-2">Cloud admin.</strong> The admin assesses how a change would affect the wider cloud environment. If the customer organization adopts the product, the admin is responsible for the migration and its operational risks.</p>
+<p><strong class="role-name role-2">Cloud admin.</strong> The admin assesses how a change would affect the wider cloud environment. If the customer organization adopts our product, the admin is responsible for the migration and its operational risks.</p>
 <p><strong class="role-name role-3">Customer CTO or functional leader.</strong> The leader weighs the business value and authorizes adoption. The adoption decision draws on input from the customer’s cloud ops team, which evaluates and implements the change.</p>
 </div>
 <p>These roles describe responsibilities within a customer organization. Job titles vary, and one person may fill several roles. But it matters who holds each responsibility, because someone can experience a problem without having the authority to implement or approve a solution.</p>
@@ -46,25 +46,25 @@
 <tr><th scope="row">Participation in the decision</th><td data-cell="a1">Raise the need for change, even without authority to implement it.</td><td data-cell="a2">Proceed with implementation or raise concerns that could stop adoption.</td><td data-cell="a3">Approve or decline adoption.</td></tr>
 </tbody></table></div></div>
 <p>Frontline operators could see a solution to a recurring problem without having authority to change the cloud environment. The cloud admin had to assess how adopting that solution would affect the wider cloud environment. The CTO needed a credible business case. Even with the CTO’s support, the admin still had to address the risks of migration.</p>
-<p>Our product team needed to help operators bring the problem to a cloud admin’s attention, help the admin evaluate the product, and support the customer’s business decision. Improving onboarding would address only part of that process.</p>
+<p>Our product team needed to help frontline operators bring the problem to a cloud admin’s attention, help the admin evaluate our product, and support the CTO’s business decision. Improving onboarding would address only part of that process.</p>
 </section>
 <section class="chapter" id="research">
 <p class="eyebrow">Research roadmap</p>
-<h2 tabindex="-1">I sequenced the research to connect individual need with the organizational adoption decision.</h2>
+<h2 tabindex="-1">I sequenced the research to connect an individual user’s needs with the organizational adoption decision.</h2>
 <div class="matrix-story" data-matrix="research"></div>
-<p><strong>Existing signals.</strong> Usability studies showed that cloud admins hesitated even when their CTOs were interested.</p>
-<p><strong>Locate the need.</strong> Did the people responsible for implementation also need the product most? I designed a survey across roles to find out. Interest was strongest among people who frequently faced a particular operational problem. Frontline operators faced it more often than cloud admins did.</p>
-<p><strong>Understand how that need becomes a decision.</strong> I then investigated how frontline interest could lead a customer organization to adopt the product. The leaders we interviewed had evaluated a similar product from a competitor. The interviews helped us reconstruct why customer organizations adopted or declined the competing product. We also learned how their cloud admins assessed fit, migration effort, and risk.</p>
-<p><strong>Connect the evidence to product opportunities.</strong> Together, the studies showed where demand could arise and what it would take for a customer organization to act on it. I brought the findings together in the table, mapping the relationships among customer roles. This framework gave our product team a way to spot gaps in discovery, internal handoff, and technical evaluation.</p>
+<p data-matrix-caption>Usability studies showed that cloud admins hesitated even when CTOs were interested.</p>
+<p data-matrix-caption>Did the people responsible for implementation also need our product most? I designed a survey across roles to find out. Interest was strongest among people who frequently faced a particular operational problem. Frontline operators faced it more often than cloud admins did.</p>
+<p data-matrix-caption>I then investigated how frontline interest could lead a customer organization to adopt our product. The leaders we interviewed had evaluated a comparable product. The interviews helped us reconstruct why customer organizations adopted or declined that comparable product. We also learned how their cloud admins assessed fit, migration effort, and risk.</p>
+<p>Together, the studies showed where demand could arise and what it would take for a customer organization to act on it. I brought the findings together in the table, mapping the relationships among customer roles. This framework gave our product team a way to spot gaps in discovery, internal handoff, and technical evaluation.</p>
 </section>
 <section class="chapter" id="impact">
 <p class="eyebrow">Product impact</p>
 <h2 tabindex="-1">The findings connected Design, Engineering, and PM around the organizational adoption decision.</h2>
 <div class="matrix-story" data-matrix="impact"></div>
 <p data-matrix-caption>Our UX designers began helping frontline operators involve their cloud admins. They started with a way for operators to invite an admin. They also explored how operators could share the problem and its context, so the admin could judge what needed evaluation.</p>
-<p data-matrix-caption>PM’s sandbox proposal gained a clearer purpose. PM had already proposed a sandbox, an environment where customer organizations could try the solution before committing to migration. The research supported using it to help cloud admins evaluate fit and reduce uncertainty about migration risk.</p>
+<p data-matrix-caption>PM had already proposed a sandbox, an environment where customer organizations could try the solution before committing to migration. The research supported using the sandbox to help cloud admins evaluate fit and reduce uncertainty about migration risk.</p>
 <p data-matrix-caption>Only cloud admins could see our product page. The findings prompted our product team to discuss showing the page to frontline operators. Even though operators lacked permission to enable the product, they could bring a relevant solution to their cloud admin’s attention.</p>
-<div class="case-note"><strong class="note-tag">What changed</strong><p>The adoption strategy connected UX design, product management, and a go-to-market question. Frontline operators needed a way to discover the product and bring a specific need to their cloud admin. The admin then needed a way to evaluate the product before the customer organization committed to migration.</p></div>
+<div class="case-note"><strong class="note-tag">What changed</strong><p>The adoption strategy connected UX design, product management, and a go-to-market strategy. Frontline operators needed a way to discover our product and bring a specific need to their cloud admin. The admin then needed a way to evaluate our product before the customer organization committed to migration.</p></div>
 </section>
 <section class="chapter" id="reflection">
 <p class="eyebrow">Further reflection</p>
@@ -74,11 +74,11 @@
 <p>People rely on shared history, informal judgment, and unwritten knowledge to make these handoffs. When an LLM lacks that context, using it can require more communication and oversight. Generating an answer is just one part of working with an LLM. Someone still has to supply the context, judge the result, and decide what happens next.</p>
 <p>I do not expect a single solution to make all organizational context usable by AI anytime soon. But I do see an opportunity for products to tackle this in specific domains.</p>
 <figure class="logic-figure convergence" aria-label="A product opportunity for B2B AI"><div class="convergence-inputs"><ul><li>Help people provide the relevant context</li><li>Let them inspect what the AI understood</li><li>Carry decisions across a workflow</li></ul></div><div class="logic-result"><small>Potential advantage</small><strong>Doing these well could become a source of product defensibility.</strong></div></figure>
-<p>In B2B settings, experimenting with LLM-assisted workflows can affect other people’s work, permissions, and responsibilities. That is why we need to understand the surrounding system before automating more of the work. I want research to clarify <strong>where AI reduces work, where it shifts work to someone else, and what the product must support to make the change worthwhile.</strong></p>
+<p>In B2B settings, one user experimenting with LLM-assisted workflows can affect other people’s work, permissions, and responsibilities. That is why we need to understand the surrounding system before automating more of the work. I want research to clarify <strong>where AI reduces work, where it shifts work to someone else, and what the product must support to make the change worthwhile.</strong></p>
 </section>
 <nav aria-label="Story navigation" class="reader-actions"><a class="back" hidden>Back</a><a class="next" href="index.html#work">All cases</a></nav>
 </article></main>
-<script src="assets/reviewed-cases.js?v=1c08ad3eb3"></script>
-<script src="assets/reviewed-story.js?v=d41550154b"></script>
-<script src="assets/adoption-matrix.js?v=4ae0c9c2c2"></script>
+<script src="assets/reviewed-cases.js?v=b6d992a793"></script>
+<script src="assets/reviewed-story.js?v=4f94a2549c"></script>
+<script src="assets/adoption-matrix.js?v=10fc2c6b6b"></script>
 </body></html>

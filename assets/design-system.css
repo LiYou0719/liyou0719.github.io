@@ -293,3 +293,10 @@ body :is(.portfolio-header,.site-header__inner) nav a {display:flex;align-items:
   overscroll-behavior: contain;
   padding: 0 20px 22px;
 }
+
+@media (max-width:900px) {
+  .profile-dialog .profile-radar {max-width:290px;display:block;margin:0 auto}
+  .profile-dialog .profile-columns {gap:0}
+  .profile-dialog .profile-evidence li:first-child {padding-top:0}
+  .profile-dialog .radar-mount {margin-bottom:-12px}
+}

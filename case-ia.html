@@ -5,9 +5,9 @@
 <meta name="description" content="Our PM and designer proposed a new settings menu. I helped compare two ways to improve it: predict how a control would change the feed, or make the right control easier to find. Our product team chose navigation and shipped a new grouping informed by a card sorting study.">
 <link rel="stylesheet" href="assets/portfolio.css?v=4a7aa420ca">
 <link rel="stylesheet" href="assets/case-navigation.css?v=13c2338250">
-<link rel="stylesheet" href="assets/design-system.css?v=c18c871e83">
+<link rel="stylesheet" href="assets/design-system.css?v=09b92feac2">
 <link rel="stylesheet" href="assets/reviewed-story.css?v=9f3f7a7622">
-<link rel="stylesheet" href="assets/story-visuals.css?v=7daddf36d5">
+<link rel="stylesheet" href="assets/story-visuals.css?v=4af5e0d6ca">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap">
 <style>main h1, #featured h2{text-wrap:balance}</style></head><body data-case="ia">
 <header class="portfolio-header"><a class="portfolio-brand" href="index.html#work">Guanjie Li<span class="portfolio-role">UX research portfolio</span></a><nav aria-label="Personal links"><a href="index.html#work" aria-current="true">Portfolio</a><a href="https://guanjie.li/Thinking-out-louder/">Blog</a><a href="assets/resume.pdf">Resume</a><a href="https://www.linkedin.com/in/guanjie-li-5997b980/">LinkedIn</a></nav></header>
@@ -23,25 +23,25 @@
 <article class="case-body"><section class="chapter" id="context">
 <p class="eyebrow">Meta Platforms · Settings Information Architecture</p>
 <h1 tabindex="-1">Shipping the redesign with the strongest expected return</h1>
-<p>Users could adjust their feeds through the settings menu. Some controls changed the feed directly. Others were more technical, served compliance needs, and affected the underlying algorithm.</p>
-<p>Satisfaction remained low, and the metrics showed higher use of some specialized controls than we expected. Our PM suspected that users misunderstood the value of certain controls and were misusing them as a result. The PM and the designer proposed redesigning the settings menu to explain the value of those controls.</p>
+<p>Meta users could adjust their Facebook or Instagram feeds through the settings menu. Some controls changed users’ feeds directly. Others were more technical, served compliance needs, and affected the underlying algorithm.</p>
+<p>Satisfaction with the settings menu remained low. Usage metrics for the menu showed higher use of some specialized controls than we expected. Our PM suspected that users misunderstood the value of certain controls and were misusing them as a result. The PM and the designer proposed redesigning the settings menu to explain the value of those controls.</p>
 <div class="case-note"><strong class="note-tag">The challenge</strong><p>The metrics showed which controls users changed, but not what users hoped to accomplish. I persuaded our product team to investigate user goals before testing the proposed UI. Those user goals would give us a way to judge the redesign.</p></div>
 </section>
 <section class="chapter" id="journey-section">
 <p class="eyebrow">Diagnose the journey</p>
 <h2 tabindex="-1">After choosing the wrong control, users rarely returned to the settings menu to correct it.</h2>
-<p>I designed and conducted interviews with users of the settings menu. Participants described turning to the settings menu as frustration with their feeds built up. Technical language made it hard to find the right control or predict its effect. Some participants switched off several controls without knowing quite what to expect.</p>
+<p>I designed and conducted interviews with users of the settings menu. Participants described turning to the settings menu as frustration with their feeds built up. Technical language made it hard to find the right control or understand what changes to expect. Some participants switched off several controls without knowing quite what to expect.</p>
 <p>I organized the journey into five sources of friction:</p>
 <ol class="story-flow" aria-label="Five stages of using the settings menu">
 <li><strong>Awareness</strong><p>Users realized too late that the settings menu could help with a frustrating feed.</p></li>
 <li><strong>Navigation</strong><p>Users struggled to find the right control for the change they wanted.</p></li>
 <li><strong>Comprehension</strong><p>In the settings menu, users struggled to understand what a control was meant to do.</p></li>
-<li><strong>Prediction</strong><p>Before using a control, users did not know what changes to expect in their feed.</p></li>
-<li><strong>Evaluation</strong><p>After using a control, users could not tell from their feed whether it had worked.</p></li>
+<li><strong>Prediction</strong><p>Before using a control, users did not know what changes to expect in their feeds.</p></li>
+<li><strong>Evaluation</strong><p>After using a control, users could not tell from their feeds whether it had worked.</p></li>
 </ol>
 <p>When users did not see the change they wanted, they lost trust in the controls. That made them reluctant to revisit the settings menu.</p>
 <p>To see whether the interview findings held more broadly, I designed an analysis of behavioral logs. I then mentored a data science intern who carried out the analysis. The logs showed few return visits after users adjusted a control. That matched the interview accounts, which also helped explain users’ goals and frustrations.</p>
-<p>That made the first visit especially important: users could leave with an unintended change, and they were unlikely to return to correct it. I set a new goal for the redesign: help users choose the right control for their feed on the first visit. Explaining the value of the controls alone would not do that.</p>
+<p>That made the first visit especially important: users could leave with an unintended change, and they were unlikely to return to correct it. I set a new goal for the redesign: help users choose the right control for their feeds on the first visit. Explaining the value of the controls alone would not do that.</p>
 </section>
 <section class="chapter" id="priority">
 <p class="eyebrow">Make the investment choice</p>
@@ -53,20 +53,20 @@
 <li class="deferred"><div class="stage-heading"><strong>Prediction</strong><small>Not prioritized</small></div><p>Extremely high effort<br>Medium impact</p></li>
 <li><strong>Evaluation</strong></li>
 </ol>
-<p>The journey revealed several opportunities. Our PM favored prediction: a preview of how a control would change the feed. Users might expect that preview to show exactly what would appear.</p>
-<p>I brought in our engineering lead to assess whether the algorithm could meet that expectation. We learned that it could not reliably predict what users would see. An inaccurate preview could undermine users’ trust in the controls, so our PM agreed to deprioritize prediction.</p>
+<p>The journey revealed several opportunities. Our PM favored prediction: a preview of how a control would change users’ feeds. The interviews revealed high expectations: users wanted the preview to show exactly what would appear. An inaccurate preview could undermine users’ trust in the controls.</p>
+<p>I brought in our engineering lead to assess whether the algorithm could meet that expectation. We learned that it could not reliably predict what users would see. To avoid undermining users’ trust, our PM agreed to deprioritize prediction.</p>
 <p>Better navigation offered high expected impact and was feasible to build. Product and Engineering made it the redesign goal: help users find the right control in the settings menu on their first visit.</p>
 </section>
 <section class="chapter" id="research">
 <p class="eyebrow">From study to launch</p>
 <h2 tabindex="-1">Card sorting revealed users’ mental models for grouping the controls.</h2>
 <p>With navigation now the priority, I designed the card sorting study. I supervised and mentored the UX research intern who ran the study. We used the findings to revise the settings menu’s information architecture.</p>
-<p>We grouped controls that directly affected the feed in the default tab. More technical controls stayed available in a separate tab. This made it easier for users to find the feed controls most relevant to their goals. Our product team approved and launched the new information architecture.</p>
+<p>We grouped controls that directly affected users’ feeds in the default tab. More technical controls stayed available in a separate tab. This made it easier for users to find the feed controls most relevant to their goals. Our product team approved and launched the new information architecture.</p>
 <p>The controls were meant to affect users’ feeds on Facebook and Instagram, so the redesign also required coordination with both feed teams.</p>
 <div class="case-note"><strong class="note-tag">What changed</strong><p>Our PM and our designer had already invested time in a redesign before they understood the problem. Instead of testing the proposed design, I mapped out and led three studies. Foundational interviews diagnosed the problem. Behavioral logs corroborated the interview findings. A card sorting study shaped the solution. Together, the studies identified a feasible, high-impact improvement to navigation. Our product team shipped a redesign that made the right controls easier to find.</p></div>
 </section>
 <nav aria-label="Story navigation" class="reader-actions"><a class="back" hidden>Back</a><a class="next" href="index.html#work">All cases</a></nav>
 </article></main>
-<script src="assets/reviewed-cases.js?v=1c08ad3eb3"></script>
-<script src="assets/reviewed-story.js?v=d41550154b"></script>
+<script src="assets/reviewed-cases.js?v=b6d992a793"></script>
+<script src="assets/reviewed-story.js?v=4f94a2549c"></script>
 </body></html>

@@ -5,7 +5,7 @@ const portfolioCases = [
     "href": "case-adoption.html",
     "tag": "Google Cloud Platform · Adoption diagnostics",
     "title": "Diagnosing stalled adoption after repeated fixes fell short",
-    "summary": "Our product was designed to support LLM-assisted cloud operations. CTOs at our customer organizations saw the value, but adoption required a change to the existing cloud setup. Why were customers’ cloud ops teams reluctant to make that change, even after we improved onboarding several times?",
+    "summary": "Our product was designed to support LLM-assisted cloud operations. Our customers’ CTOs saw the value, but adoption required a change to the existing cloud setup. Why were customers’ cloud ops teams reluctant to make that change, even after we improved onboarding several times?",
     "scores": [
       3,
       4,
@@ -191,7 +191,7 @@ const portfolioCases = [
     "href": "case-user-notice.html",
     "tag": "Consumer product · Research under a deadline",
     "title": "Securing leadership’s approval for a time-sensitive launch",
-    "summary": "A regulatory deadline left little room to delay the redesign of our user notice. Usability testing suggested users understood the notice, yet our product leader wanted another round of testing. What evidence would resolve their concern in time for the launch decision?",
+    "summary": "A regulatory deadline left little room to delay the redesign of our user notice. Usability testing suggested users understood the notice. A post-launch experiment later estimated a 0.6% revenue lift. Before launch, though, our product leader had doubts. What evidence would resolve their concern in time for the launch decision?",
     "scores": [
       1,
       1,
@@ -350,7 +350,7 @@ const portfolioCases = [
       {
         "axis": "UXR roadmapping and triangulation",
         "score": 2,
-        "copy": "Personification helped users describe how they expected the algorithm to behave. I compared those expectations with their evaluations of live responses.",
+        "copy": "Personification helped users describe how they expected the algorithm to behave. I compared those expectations with evaluations of live responses.",
         "sections": [
           "personification"
         ]
